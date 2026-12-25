@@ -136,6 +136,8 @@ export function stateHash(s) {
   for (let i = 0; i < SIZE; i++) { h = Math.imul(h ^ s.get(i), 0x01000193); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 13; }
   return h | 0;
 }
+/** 손 상태(이동/커서/발사) + 현재 위치 → 틱 입력 */
+export const handInput = (s, h) => pack(h.mv[0], h.mv[1], Math.round((Math.atan2(h.cur[1] - s.get(S.Y) / FP, h.cur[0] - s.get(S.X) / FP) / 6.283185307179586) * 4096) & 4095, h.fire);
 export const summary = (s) => ({
   tick: s.get(S.TICK), hp: s.get(S.HP), ammo: s.get(S.AMMO), gold: s.get(S.GOLD), score: s.get(S.SCORE), kills: s.get(S.KILLS),
   shots: s.get(S.SHOTS), hits: s.get(S.HITS), over: s.get(S.OVER), x: Math.round(s.get(S.X) / FP), y: Math.round(s.get(S.Y) / FP),

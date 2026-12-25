@@ -4,44 +4,64 @@ const hasOwn = Object.prototype.hasOwnProperty;
 const ownKeys = Reflect.ownKeys;
 const call = Function.prototype.call.bind(Function.prototype.call);
 
-export function toStringHooked() {
-  try { call(fnToString, null); return true; } catch (e) {
-    // 진짜 toString 이면 스택 = [toString, (call), 이 함수]. 프록시/래퍼면 프레임이 더 낀다.
-    const lines = String(e.stack).split('\n').slice(1);
-    return e.constructor !== TypeError || !/\btoString \(<anonymous>\)/.test(lines[0] || '') || /Reflect\.|Proxy|Object\.apply/.test(lines.slice(0, 4).join());
-  }
+/** 구조화된 스택을 얻는다. 문자열을 고쳐 쓰는 위장은 여기서 걸린다. */
+function frames(f) {
+  const old = Object.getOwnPropertyDescriptor(Error, 'prepareStackTrace'), lim = Error.stackTraceLimit;
+  let r = null;
+  try {
+    Error.stackTraceLimit = 50;
+    Object.defineProperty(Error, 'prepareStackTrace', { configurable: true, writable: true, value: (_, cs) => cs.map((c) => ({ fn: c.getFunctionName(), url: c.getScriptNameOrSourceURL(), line: c.getLineNumber(), col: c.getColumnNumber(), ev: c.isEval() })) });
+    r = f();
+  } catch { r = null; }
+  Error.stackTraceLimit = lim;
+  if (old) Object.defineProperty(Error, 'prepareStackTrace', old); else delete Error.prepareStackTrace;
+  return Array.isArray(r) ? r : null;
 }
-export function hooked(fn, name, isCtor = false) {
+export function toStringHooked() {
+  let a = null, b = null;
+  const probe = () => { try { call(fnToString, null); } catch (e) { a = e.stack; } b = new Error('r').stack; return a; };
+  if (!frames(probe) || !Array.isArray(b)) return true;
+  // 진짜 네이티브라면 스택은 "toString 한 칸 + 우리 함수" 뿐이다
+  return a.length !== b.length + 1 || a[0].fn !== 'toString' || a[0].url != null || a[1].line !== b[0].line || a[1].url !== b[0].url;
+}
+/** 표식이 있는 줄/칸이 원본 소스와 같은 위치에서 실행 중인가. 앞에 코드를 끼워 넣으면 어긋난다. */
+export function displaced(source, make, mark) {
+  const f = frames(() => make().stack); if (!f) return true;
+  const at = source.search(new RegExp('new Error\\((["\'`])' + mark + '\\1\\)')); if (at < 0) return true;
+  const head = source.slice(0, at), nl = head.lastIndexOf('\n');
+  return f[0].ev || f[0].url !== self.location.href || f[0].line !== head.split('\n').length || f[0].col !== at - nl;
+}
+export function hooked(fn, name, arity, isCtor = false) {
   if (typeof fn !== 'function') return true;
   if (call(fnToString, fn) !== `function ${name}() { [native code] }`) return true;
-  if (fn.name !== name) return true;
+  if (fn.name !== name || fn.length !== arity) return true;
   if (!isCtor && call(hasOwn, fn, 'prototype')) return true;
   return ownKeys(fn).some((k) => k !== 'length' && k !== 'name' && !isCtor);
 }
 export function firstHook(list) {
   if (toStringHooked()) return 'toString';
-  for (const [get, name, ctor] of list) { let f; try { f = get(); } catch { return name; } if (hooked(f, name, ctor)) return name; }
+  for (const [get, name, arity, ctor] of list) { let f; try { f = get(); } catch { return name; } if (hooked(f, name, arity, ctor)) return name; }
   return null;
 }
 const getter = (o, p) => Object.getOwnPropertyDescriptor(o, p)?.get;
 export const commonNatives = () => [
-  [() => Performance.prototype.now, 'now'], [() => Date.now, 'now'], [() => self.setTimeout, 'setTimeout'],
-  [() => self.Worker, 'Worker', true], [() => Worker.prototype.postMessage, 'postMessage'],
-  [() => self.Blob, 'Blob', true], [() => URL.createObjectURL, 'createObjectURL'],
-  [() => EventTarget.prototype.addEventListener, 'addEventListener'],
-  [() => getter(MessageEvent.prototype, 'data'), 'get data'],
-  [() => Crypto.prototype.getRandomValues, 'getRandomValues'], [() => self.fetch, 'fetch'], [() => Response.prototype.text, 'text'],
-  [() => self.Int32Array, 'Int32Array', true], [() => Math.imul, 'imul'], [() => Math.random, 'random'],
-  [() => Math.sin, 'sin'], [() => Math.sqrt, 'sqrt'], [() => Math.min, 'min'], [() => Math.round, 'round'], [() => Math.ceil, 'ceil'],
+  [() => Performance.prototype.now, 'now', 0], [() => Date.now, 'now', 0], [() => self.setTimeout, 'setTimeout', 1],
+  [() => self.Worker, 'Worker', 1, true], [() => Worker.prototype.postMessage, 'postMessage', 1],
+  [() => self.Blob, 'Blob', 0, true], [() => URL.createObjectURL, 'createObjectURL', 1],
+  [() => EventTarget.prototype.addEventListener, 'addEventListener', 2],
+  [() => getter(MessageEvent.prototype, 'data'), 'get data', 0],
+  [() => Crypto.prototype.getRandomValues, 'getRandomValues', 1], [() => self.fetch, 'fetch', 1], [() => Response.prototype.text, 'text', 0],
+  [() => self.Int32Array, 'Int32Array', 3, true], [() => Math.imul, 'imul', 2], [() => Math.random, 'random', 0],
+  [() => Math.sin, 'sin', 1], [() => Math.sqrt, 'sqrt', 1], [() => Math.min, 'min', 2], [() => Math.round, 'round', 1], [() => Math.ceil, 'ceil', 1],
 ];
 export const mainNatives = () => [
-  ...commonNatives(), [() => Element.prototype.attachShadow, 'attachShadow'],
-  [() => HTMLCanvasElement.prototype.transferControlToOffscreen, 'transferControlToOffscreen'],
-  [() => Element.prototype.getBoundingClientRect, 'getBoundingClientRect'],
-  [() => getter(MouseEvent.prototype, 'clientX'), 'get clientX'], [() => getter(KeyboardEvent.prototype, 'code'), 'get code'],
+  ...commonNatives(), [() => Element.prototype.attachShadow, 'attachShadow', 1],
+  [() => HTMLCanvasElement.prototype.transferControlToOffscreen, 'transferControlToOffscreen', 0],
+  [() => Element.prototype.getBoundingClientRect, 'getBoundingClientRect', 0],
+  [() => getter(MouseEvent.prototype, 'clientX'), 'get clientX', 0], [() => getter(KeyboardEvent.prototype, 'code'), 'get code', 0],
 ];
 export const workerNatives = () => [
-  ...commonNatives(), [() => self.postMessage, 'postMessage'], [() => self.requestAnimationFrame, 'requestAnimationFrame'],
-  ...(self.OffscreenCanvasRenderingContext2D ? ['arc', 'fillRect', 'fill', 'drawImage', 'fillText', 'clip', 'lineTo'].map((n) => [() => OffscreenCanvasRenderingContext2D.prototype[n], n]) : []),
-  ...(self.OffscreenCanvas ? [[() => OffscreenCanvas.prototype.getContext, 'getContext']] : []),
+  ...commonNatives(), [() => self.postMessage, 'postMessage', 1], [() => self.requestAnimationFrame, 'requestAnimationFrame', 1],
+  ...(self.OffscreenCanvasRenderingContext2D ? [['arc', 5], ['fillRect', 4], ['fill', 0], ['drawImage', 3], ['fillText', 3], ['clip', 0], ['lineTo', 2]].map(([n, k]) => [() => OffscreenCanvasRenderingContext2D.prototype[n], n, k]) : []),
+  ...(self.OffscreenCanvas ? [[() => OffscreenCanvas.prototype.getContext, 'getContext', 1]] : []),
 ];

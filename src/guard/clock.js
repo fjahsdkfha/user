@@ -18,16 +18,16 @@ export class DriftMeter {
     return Math.abs(this._s) >= this._need;
   }
 }
-// 메트로놈: 아무 일도 하지 않는 전용 워커에서 setTimeout(200) 의 실제 길이를 잰다.
-// 치트엔진식 스피드핵은 "시계 읽기"만 가속하므로 200ms 대기가 항상 600ms 로 보인다.
+// 메트로놈: 아무 일도 하지 않는 전용 워커에서 setTimeout(400) 의 실제 길이를 잰다.
+// 치트엔진식 스피드핵은 "시계 읽기"만 가속하므로 400ms 대기가 항상 1200ms 로 보인다.
 // 바쁜 워커에서는 다른 타이머가 스레드를 자주 깨워 이 현상이 가려지기 때문에 따로 둔다.
-export const METRONOME = 'let t=performance.now();const f=()=>{const n=performance.now();postMessage(n-t);t=performance.now();setTimeout(f,200)};setTimeout(f,200)';
+export const METRONOME = 'let t=performance.now();const f=()=>{const n=performance.now();postMessage(n-t);t=performance.now();setTimeout(f,400)};setTimeout(f,400)';
 export class TimerProbe {
   constructor(onBad) { this._bad = onBad; this._r = []; this._s = 0; }
   add(ms) {
-    this._r.push(ms / 200); if (this._r.length < 8) return;
+    this._r.push(ms / 400); if (this._r.length < 6) return;
     const r = this._r.sort((a, b) => a - b); this._r = [];
-    this._s = r[2] > 1.25 || r[5] < 0.93 ? this._s + 1 : 0;
+    this._s = r[2] > 1.08 || r[3] < 0.93 ? this._s + 1 : 0;
     if (this._s >= 2) this._bad('timer-vs-clock');
   }
 }

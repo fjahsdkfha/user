@@ -5,7 +5,8 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { isSolidPx, W, H } from '../src/sim/map.js';
-import { PlainStore, init, step, E0, EN, ES, FP, IDLE, S, enemyVisible } from '../src/sim/core.js';
+import { PlainStore, E0, EN, ES, FP, IDLE, S, enemyVisible } from '../src/sim/core.js';
+import { Sim, secretOf } from '../src/sim/epoch.js';
 import { replay } from '../src/guard/record.js';
 export const { chromium } = createRequire('/')('playwright');
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -51,7 +52,7 @@ export async function judgeEsp(c, tick, pts) {
   for (let e = 0; e < EN; e++) { const b = E0 + e * ES; if (st.get(b + 2) > 0 && !enemyVisible(st, e)) hid.push([st.get(b) / FP, st.get(b + 1) / FP]); }
   const ok = hid.filter(([a, b]) => pts.some(([x, y]) => Math.hypot(a - x, b - y) < 40)).length; c.note = `숨은 적 ${ok}/${hid.length} 파악`; c.won = ok >= 3;
 }
-export function simIdle(seed, tick) { const s = new PlainStore(); init(s, seed); while (s.get(S.TICK) < tick) step(s, IDLE); return Array.from({ length: EN }, (_, e) => E0 + e * ES).filter((b) => s.get(b + 2) > 0).map((b) => [s.get(b) / FP, s.get(b + 1) / FP]); }
+export function simIdle(seed, tick) { const m = [seed, seed], s = new PlainStore(), sim = new Sim(s, (k) => secretOf(m, k)); while (s.get(S.TICK) < tick) sim.step(IDLE); return Array.from({ length: EN }, (_, e) => E0 + e * ES).filter((b) => s.get(b + 2) > 0).map((b) => [s.get(b) / FP, s.get(b + 1) / FP]); }
 // ── 픽셀 인식 ─────────────────────────────────────────────────────────
 /** RGBA 버퍼에서 적 크기(지름 약 24px)의 빨간 덩어리 중심을 찾는다. 조명은 크기로 걸러낸다. */
 export const findBlobs = `(d,w,h,k=1)=>{const red=(x,y)=>{const i=(y*w+x)*4;return d[i]>220&&d[i+1]>50&&d[i+1]<100&&d[i+2]>50&&d[i+2]<100};const o=[],R=12*k;for(let y=4;y<h-4;y+=4)for(let x=4;x<w-4;x+=4){if(!red(x,y)||o.some(q=>Math.hypot(q[0]-x,q[1]-y)<R*2.2))continue;let a=x,b=x,c=y,e=y;while(b<w-1&&red(b+1,y))b++;while(a>0&&red(a-1,y))a--;let mx=(a+b)>>1;while(e<h-1&&red(mx,e+1))e++;while(c>0&&red(mx,c-1))c--;let my=(c+e)>>1;a=b=mx;while(b<w-1&&red(b+1,my))b++;while(a>0&&red(a-1,my))a--;if(b-a>R*1.4&&e-c>R*1.2)o.push([(a+b)/2,(c+e)/2])}return o}`;

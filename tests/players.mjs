@@ -1,5 +1,6 @@
 // 입력 모델. "사람"은 문헌상 반응시간/조준오차 범위를 흉내 낸 합성 모델이며 실제 사람 데이터가 아니다.
-import { PlainStore, init, step, S, FP, E0, EN, ES, ENEMY_R, enemyVisible, los, pack } from '../src/sim/core.js';
+import { PlainStore, S, FP, E0, EN, ES, ENEMY_R, enemyVisible, los, pack } from '../src/sim/core.js';
+import { Sim, secretOf, ghostSeed } from '../src/sim/epoch.js';
 import { Behavior } from '../src/guard/behavior.js';
 import { RunLog } from '../src/guard/record.js';
 export const lcg = (n) => { let x = (n * 2654435761) >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; };
@@ -45,7 +46,7 @@ export function aimbot(r, { mode = 'snap', noise = 0, delay = 0, smooth = 1, wal
   };
 }
 export function play(seed, make, ticks = 5400) {
-  const r = lcg(seed), s = new PlainStore(); init(s, seed | 1); const b = new Behavior(seed | 1), p = make(r), log = new RunLog(seed | 1); let caught = null, at = 0;
-  for (let i = 0; i < ticks && !s.get(S.OVER); i++) { const inp = p(s); b.observe(s, inp); step(s, inp); log.push(inp); if (i % 30 === 0 && !caught && (caught = b.verdict())) at = i; }
+  const r = lcg(seed), m = [seed | 0, (seed * 31) | 0], s = new PlainStore(), sim = new Sim(s, (k) => secretOf(m, k)), b = new Behavior(ghostSeed(m)), p = make(r), log = new RunLog(m); let caught = null, at = 0;
+  for (let i = 0; i < ticks && !s.get(S.OVER); i++) { const inp = p(s); b.observe(s, inp); sim.step(inp); log.push(inp); if (i % 30 === 0 && !caught && (caught = b.verdict())) at = i; }
   return { caught, at, s, b, log };
 }

@@ -53,8 +53,8 @@ export class Behavior {
       if (on) {
         c.onTarget++;
         if (bx * bx + by * by > 80 * 80) { this._errs.push(bestP); if (this._errs.length > 40) this._errs.shift(); }
-        const jump = Math.max(Math.abs(wrap(aim - back(3))), Math.abs(wrap(back(1) - back(4)))), calm = Math.abs(wrap(back(4) - back(10)));
-        if (jump > 170 && calm < 25 && bestP < 5) c.snap++;
+        const jump = Math.max(Math.abs(wrap(aim - back(3))), Math.abs(wrap(back(1) - back(4)))), calm = Math.abs(wrap(back(4) - back(9)));
+        if (jump > 170 && calm < Math.max(25, jump * 0.2) && bestP < 5) c.snap++;
         if (!this._prevFire) { c.trigAll++; if (n - this._inside <= 1) c.trig++; }
       } else if (bestP > 25) {
         for (const [lx, ly] of lamps) {
