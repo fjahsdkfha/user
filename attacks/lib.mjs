@@ -14,10 +14,11 @@ export const meta = (b) => JSON.parse(readFileSync(new URL(`../dist/${b}.meta.js
 
 export class Ctx {
   constructor(build, url) { this.build = build; this.base = url; this.line = []; this.guarded = build === 'guarded'; }
-  async open({ initScript, launch } = {}) {
+  async open({ initScript, launch, route } = {}) {
     this.server = await chromium.launchServer(launch || {}); this.browser = await chromium.connect(this.server.wsEndpoint());
     this.page = await (await this.browser.newContext({ viewport: { width: 1304, height: 900 } })).newPage(); this.page.on('dialog', (d) => d.dismiss());
     if (initScript) await this.page.addInitScript(initScript);
+    if (route) await this.page.route(route[0], (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: route[1] }));
     await this.page.goto(`${this.base}/${this.build}.html`); await this.until((h) => h.state && h.state !== 'boot', 4000);
     this.box = await this.page.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(); return { x: r.left, y: r.top, k: r.width / 1280 }; });
   }
