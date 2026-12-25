@@ -1,0 +1,15 @@
+{
+  "name": "client-anticheat-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/",
+    "serve": "node tools/serve.mjs",
+    "attack": "node tools/run-attacks.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "pngjs": "^7.0.0"
+  }
+}
