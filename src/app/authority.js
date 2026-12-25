@@ -137,5 +137,5 @@ async function boot(d) {
 self.onmessage = (e) => {
   if (!e.isTrusted) return voidRun('synthetic-message');
   const d = e.data;
-  if (d.t === 'boot' && state === 'boot') { boot(d); loop(); paint(); } else if (d.w) onMain(d.w, d.m);
+  if (d.t === 'boot' && state === 'boot') { boot(d).catch((x) => voidRun('boot:' + x.message)); loop(); paint(); } else if (d.w) onMain(d.w, d.m);
 };

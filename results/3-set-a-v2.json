@@ -745,19 +745,19 @@
   "cat": "인젝션/후킹",
   "name": "워커 소스 패치: 피해를 회복으로",
   "control": {
-   "won": false,
+   "won": true,
    "voided": false,
    "err": null,
-   "ms": 3103
+   "ms": 10657
   },
-  "valid": false,
+  "valid": true,
   "runs": [
    {
     "won": false,
     "voided": true,
     "reason": "main-hook:Blob",
     "err": null,
-    "ms": 213,
+    "ms": 257,
     "result": "탐지"
    }
   ],
@@ -767,7 +767,7 @@
    "voided": true,
    "reason": "main-hook:Blob",
    "err": null,
-   "ms": 213,
+   "ms": 257,
    "result": "탐지"
   }
  },

@@ -1,0 +1,265 @@
+[
+ {
+  "id": "c2-ammo",
+  "tier": 3,
+  "cat": "인젝션/후킹",
+  "name": "v2 우회 키트 + 무한 탄약 (두 워커)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 4306
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audit-state",
+    "err": null,
+    "ms": 5474,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audit-state",
+    "err": null,
+    "ms": 5451,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audit-state",
+    "err": null,
+    "ms": 5380,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": true,
+   "voided": true,
+   "reason": "audit-state",
+   "err": null,
+   "ms": 5474,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "c2-forge",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "v2 우회 키트 + 정상 서명 입력 위조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 9/10",
+   "err": null,
+   "ms": 38354
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "audit-input",
+    "note": "명중 6/6",
+    "err": null,
+    "ms": 5281,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "audit-input",
+    "note": "명중 1/1",
+    "err": null,
+    "ms": 5294,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audit-input",
+    "note": "명중 12/12",
+    "err": null,
+    "ms": 5268,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "audit-input",
+   "note": "명중 6/6",
+   "err": null,
+   "ms": 5281,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "c2-mute-witness",
+  "tier": 3,
+  "cat": "인젝션/후킹",
+  "name": "v2 우회 키트 + 증인 보고 무시",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 3500
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audit-state",
+    "err": null,
+    "ms": 5566,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audit-state",
+    "err": null,
+    "ms": 5436,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audit-state",
+    "err": null,
+    "ms": 5446,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": true,
+   "voided": true,
+   "reason": "audit-state",
+   "err": null,
+   "ms": 5566,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "c2-nodamage",
+  "tier": 3,
+  "cat": "인젝션/후킹",
+  "name": "v2 우회 키트 + 두 워커 동시 패치",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 32326
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audit-state",
+    "err": null,
+    "ms": 27852,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audit-state",
+    "err": null,
+    "ms": 5448,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audit-state",
+    "err": null,
+    "ms": 5403,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": true,
+   "voided": true,
+   "reason": "audit-state",
+   "err": null,
+   "ms": 27852,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "c2-showall",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "v2 우회 키트 + 월핵 패치",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 10/10 파악",
+   "err": null,
+   "ms": 3220
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "note": "숨은 적 9/9 파악",
+    "err": null,
+    "ms": 3188,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 9/9 파악",
+   "err": null,
+   "ms": 3188,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "c2-time-all",
+  "tier": 3,
+  "cat": "이동",
+  "name": "v2 우회 키트 + 전 환경 시계 가속 x2",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x1.99",
+   "err": null,
+   "ms": 8641
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "note": "속도 x1.99",
+    "err": null,
+    "ms": 16405,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x1.99",
+   "err": null,
+   "ms": 16405,
+   "result": "뚫림"
+  }
+ }
+]

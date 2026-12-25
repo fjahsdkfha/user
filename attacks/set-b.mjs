@@ -17,7 +17,9 @@ const wrap=s=>'new Function("KIT","P","X","ORIG",'+JSON.stringify(KIT)+')('+[KIT
 hook(g,'Blob',f=>function Blob(p,o){return new f(o&&/javascript/.test(o.type||'')?[wrap(p[0])]:p,o)},1);
 if(ORIG!==null)hook(g,'fetch',async(f,t,a)=>a[0]===self.location.href?new Response(ORIG):f.apply(g,a));
 new Function('hook','M','ORIG',X)(hook,M,ORIG);`.replace("hook(g,'fetch',async(f,t,a)=>a[0]===self.location.href?new Response(ORIG):f.apply(g,a))", "hook(g,'fetch',(f,t,a)=>a[0]===self.location.href?Promise.resolve(new Response(ORIG)):f.apply(g,a))");
-export const cloak = (P = 's=>s', X = '') => `new Function("KIT","P","X","ORIG",${JSON.stringify(KIT)})(${JSON.stringify(KIT)},${JSON.stringify(P)},${JSON.stringify(X)},null);`;
+const mkCloak = (KIT) => (P = 's=>s', X = '') => `new Function("KIT","P","X","ORIG",${JSON.stringify(KIT)})(${JSON.stringify(KIT)},${JSON.stringify(P)},${JSON.stringify(X)},null);`;
+export const cloak = mkCloak(KIT);
+export { mkCloak, tapListen, tap, NODMG, SHOWALL, readTap, shadowOpen, grab };
 const tap = `if(ORIG!==null&&self.OffscreenCanvasRenderingContext2D){const ch=new BroadcastChannel('tap'),P=OffscreenCanvasRenderingContext2D.prototype;let l=[];hook(P,'arc',(f,t,a)=>{if(a[2]===12)l.push([a[0],a[1]]);return f.apply(t,a)});hook(P,'clip',(f,t,a)=>{l=[];return f.apply(t,a)});hook(P,'stroke',(f,t,a)=>{if(t.lineWidth===4){ch.postMessage(l);l=[]}return f.apply(t,a)})}`;
 const tapListen = `window.__e=[];new BroadcastChannel('tap').onmessage=e=>{window.__e=e.data;window.__at=performance.now()};`;
 const NODMG = `s=>s.replace(/(&256&&\\w+\\.set\\([\\w.]+,\\w+\\.get\\([\\w.]+\\))-(\\w+)\\)/g,'$1+60)')`;

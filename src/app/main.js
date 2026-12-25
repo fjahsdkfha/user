@@ -14,6 +14,8 @@ import { W, H } from '../sim/map.js';
   const label = (id, v) => { document.getElementById(id).textContent = v; };
   const render = () => { const d = hud.dataset; label('hp', d.hp ?? '-'); label('ammo', d.ammo ?? '-'); label('gold', d.gold ?? '-'); label('score', d.score ?? '-'); label('best', d.best ?? 0); label('bank', d.bank ?? 0); label('state', { ready: '클릭 또는 Enter 로 시작', run: '진행 중', over: '종료', void: '무효: ' + d.reason }[d.state] ?? '준비 중'); };
   let stop = () => {}; const voided = (reason) => { set({ state: 'void', reason }); stop(); };
+  // file:// 에서는 워커가 자기 소스를 읽을 수 없어 무결성 검사가 불가능하다
+  if (G && location.protocol === 'file:') return voided('파일로 직접 열 수 없습니다. npm run serve 로 실행하세요');
   if (G) { const h = firstHook(mainNatives()); if (h) return voided('main-hook:' + h); }
 
   const root = document.getElementById('stage').attachShadow({ mode: G ? 'closed' : 'open' });

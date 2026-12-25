@@ -8,7 +8,7 @@ import { isSolidPx, W, H } from '../src/sim/map.js';
 import { PlainStore, E0, EN, ES, FP, IDLE, S, enemyVisible } from '../src/sim/core.js';
 import { Sim, secretOf } from '../src/sim/epoch.js';
 import { replay } from '../src/guard/record.js';
-export const { chromium } = createRequire('/')('playwright');
+export const { chromium } = createRequire(import.meta.url)('playwright');
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const BIN = fileURLToPath(new URL('./bin/', import.meta.url));
 export const meta = (b) => JSON.parse(readFileSync(new URL(`../dist/${b}.meta.json`, import.meta.url)));
