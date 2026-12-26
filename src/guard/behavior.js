@@ -1,5 +1,6 @@
-import { S, E0, EN, ES, ENEMY_R, SIGHT, enemyVisible, los, sinA, cosA } from '../sim/core.js';
-import { FP, lamps, open, COLS, TILE } from '../sim/map.js';
+import { S, E0, EN, ES, ENEMY_R, SIGHT, enemyVisible, los, sinA, cosA, aimOf, curX, curY, isTouch } from '../sim/core.js';
+import { Motion } from './motion.js';
+import { FP, open, COLS, TILE } from '../sim/map.js';
 const TAU = 4096;
 const wrap = (d) => ((d + 6144) & 4095) - 2048;
 const ang = (dx, dy) => Math.round((Math.atan2(dy, dx) / (2 * Math.PI)) * TAU) & 4095;
@@ -21,14 +22,15 @@ const perp = (aim, dx, dy) => { const c = cosA(aim) / 16384, s = sinA(aim) / 163
 
 export class Behavior {
   constructor(seed) {
-    this._seed = seed; this._aims = new Int32Array(16); this._n = 0; this._prevFire = 0; this._inside = -99; this._lastOut = 0;
+    this._seed = seed; this._aims = new Int32Array(16); this._n = 0; this._prevFire = 0; this._inside = -99; this._lastOut = 0; this._lastMiss = -999;
     this._seen = new Int32Array(EN).fill(-1); this._lost = new Int32Array(EN).fill(-999); this._pend = new Int32Array(EN);
-    this._errs = []; this._lock = 0; this._lockBear = 0; this._lastBear = -1;
-    this.c = { shots: 0, onTarget: 0, snap: 0, react: 0, fastReact: 0, trig: 0, trigAll: 0, lock: 0, lamp: 0, blind: 0 };
+    this.motion = new Motion(); this._errs = []; this._lock = 0; this._lockBear = 0; this._lastBear = -1;
+    this.c = { shots: 0, onTarget: 0, snap: 0, react: 0, fastReact: 0, trig: 0, trigAll: 0, lock: 0, blind: 0 };
   }
   /** step() 직전 상태와 이번 입력을 관찰한다. */
   observe(s, input) {
-    const c = this.c, n = this._n++, aim = (input >> 4) & 4095, fire = (input >> 16) & 1;
+    const c = this.c, n = this._n++, aim = aimOf(s, input), fire = (input >> 4) & 1;
+    if (!isTouch(input)) this.motion.push(curX(input), curY(input));
     const px = s.get(S.X) / FP, py = s.get(S.Y) / FP;
     const back = (k) => this._aims[(n - k + 1600) & 15];
     let bestE = -1, bestP = Infinity, bx = 0, by = 0;
@@ -57,13 +59,11 @@ export class Behavior {
         if (jump > 170 && calm < Math.max(25, jump * 0.2) && bestP < 5) c.snap++;
         if (!this._prevFire) { c.trigAll++; if (n - this._inside <= 1) c.trig++; }
       } else if (bestP > 25) {
-        for (const [lx, ly] of lamps) {
-          const dx = lx - px, dy = ly - py, d = Math.sqrt(dx * dx + dy * dy);
-          if (d < SIGHT && perp(aim, dx, dy) < 5 && los(px, py, px + dx * (1 - 26 / d), py + dy * (1 - 26 / d))) { c.lamp++; break; }
-        }
+        // 한 곳을 연타하다 우연히 미끼와 겹치는 경우를 빼려고, 조준을 새로 옮긴 사격만 센다
+        const fresh = Math.abs(wrap(aim - this._lastMiss)) > 24; this._lastMiss = aim;
         let blind = ghosts(this._seed, s.get(S.TICK), px, py).some(([x, y]) => perp(aim, x - px, y - py) < 3);
         for (let e = 0; e < EN && !blind; e++) if (this._seen[e] < 0 && n - this._lost[e] > 60 && s.get(E0 + e * ES + 2) > 0) blind = perp(aim, s.get(E0 + e * ES) / FP - px, s.get(E0 + e * ES + 1) / FP - py) < 3;
-        if (blind) c.blind++;
+        if (blind && fresh) c.blind++;
       }
     }
     this._prevFire = fire; this._aims[n & 15] = aim;
@@ -74,9 +74,9 @@ export class Behavior {
     if (c.snap >= 3 && c.snap >= 0.15 * c.onTarget) return 'aim-snap';
     if (c.fastReact >= 6 && c.fastReact >= 0.4 * c.react) return 'aim-reaction';
     if (c.trig >= 7 && c.trig >= 0.4 * c.trigAll) return 'triggerbot';
+    if (this.motion.bot) return 'motion';
     if (c.lock >= 3) return 'aim-lock';
-    if (c.lamp >= 6 && c.lamp >= 0.35 * c.shots) return 'decoy-lamp';
-    if (c.blind >= 8 && c.blind >= 0.35 * c.shots) return 'decoy-ghost';
+    if (c.blind >= 10 && c.blind >= 0.5 * c.shots) return 'decoy-ghost';
     if (this._errs.length >= 20) { const e = [...this._errs].sort((a, b) => a - b); if (e[e.length >> 1] < 0.6) return 'aim-precision'; }
     return null;
   }

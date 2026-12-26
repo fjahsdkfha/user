@@ -1,16 +1,16 @@
-/* global __GUARD__, __KEY__, __WITNESS_SRC__ */
+/* global __GUARD__, __KEY__, __WITNESS_SRC__, __w */
 // 권위 워커: 게임 상태의 유일한 소유자. 메인 스레드에는 픽셀과 HUD 숫자만 나간다.
-import { S, FP, TICK_MS, PlainStore, stateHash, summary, handInput } from '../sim/core.js';
+import { S, FP, TICK_MS, PlainStore, stateHash, summary } from '../sim/core.js';
 import { Sim, EPOCH, REVEAL_LAG, secretOf, ghostSeed, applyMsg, newHand } from '../sim/epoch.js';
 import { SealedStore } from '../guard/store.js';
 import { ghosts } from '../guard/behavior.js';
 import { mac, macEq, hashText } from '../guard/mac.js';
-import { firstHook, workerNatives, displaced } from '../guard/natives.js';
+import { firstHook, workerNatives, displaced, sourceOf } from '../guard/natives.js';
 import { DriftMeter, TimerProbe, METRONOME } from '../guard/clock.js';
 import { verify, RunLog, seal } from '../guard/record.js';
 import { draw } from './render.js';
 const G = __GUARD__, KEY = __KEY__;
-const now = performance.now.bind(performance), later = self.setTimeout.bind(self), raf = self.requestAnimationFrame.bind(self), send = self.postMessage.bind(self);
+const now = performance.now.bind(performance), later = self.setTimeout.bind(self), raf = self.requestAnimationFrame ? self.requestAnimationFrame.bind(self) : (f) => later(f, 16), send = self.postMessage.bind(self);
 const rand = () => crypto.getRandomValues(new Int32Array(1))[0];
 
 let g, s, sim, seed, seq = 0, epochs = [], gSeed = 0, key = KEY, recKey = KEY, state = 'boot', reason = '', hand = newHand(), shot = 0;
@@ -22,12 +22,12 @@ function voidRun(why) {
   state = 'void'; reason = why; send({ t: 'void', reason: why });
   witness?.postMessage({ t: 'stop' });
 }
-const guardCall = (f) => { try { f(); } catch (e) { voidRun('fault:' + (e && e.message)); } };
+const guardCall = (f) => { try { G && s ? s.use(f) : f(); } catch (e) { voidRun('fault:' + (e && e.message)); } };
 
 function begin() {
   seed = G ? mac([rand(), rand()], [rand(), now() * 1000]) : [rand(), rand()]; gSeed = ghostSeed(seed); epochs = [];
   s = G ? new SealedStore(rand(), voidRun) : new PlainStore();
-  sim = new Sim(s, (k) => secretOf(seed, k)); batch = []; log = new RunLog(seed); state = 'run'; ending = false; acc = 0; last = now(); lastAck = now();
+  sim = new Sim(s, (k) => secretOf(seed, k)); batch = []; log = new RunLog(seed); if (G) s.close(); state = 'run'; ending = false; acc = 0; last = now(); lastAck = now();
   if (G) witness.postMessage({ t: 'begin', seed, m: mac(key, [...seed, 77]) });
 }
 function flush() {
@@ -39,7 +39,7 @@ function finish() {
   if (state !== 'run' || ending) return; ending = true;
   if (G) { flush(); witness.postMessage({ t: 'seal' }); } else done({ ...seal(KEY, log, stateHash(s)), sum: summary(s) });
 }
-function done(record) { state = 'over'; send({ t: 'over', sum: summary(s), record }); report(record); }
+function done(record) { state = 'over'; guardCall(() => send({ t: 'over', sum: summary(s), record })); report(record); }
 function report(r) { saves.push(r); send({ t: 'saves', ...tally() }); }
 function tally() {
   let best = 0, gold = 0; const ids = new Set(), bad = [];
@@ -53,7 +53,7 @@ function tally() {
 }
 
 function tick() {
-  const input = handInput(s, hand), sh = s.get(S.SHOTS);
+  const input = hand.w, sh = s.get(S.SHOTS);
   if (G) { const t = s.get(S.TICK); if (t % EPOCH === 0) epochs.push({ inputs: [], seqs: [] }); const e = epochs[epochs.length - 1]; e.inputs.push(input); e.seqs.push(seq); }
   sim.step(input); log.push(input); if (G) { batch.push(input); s.reseal(); }
   if (s.get(S.SHOTS) !== sh) shot = 5; else if (shot) shot--;
@@ -80,9 +80,11 @@ function loop() {
 let lastFlush = 0, lastBeat = 0;
 function paint() {
   if (s) {
+    const score = G ? s.use(() => s.get(S.SCORE)) : s.get(S.SCORE), dead = G ? s.use(() => s.get(S.OVER)) : s.get(S.OVER);
     const message = state === 'void' ? { bad: true, title: '이 판은 무효입니다', sub: '변조 감지: ' + reason }
-      : state === 'over' ? { title: s.get(S.OVER) ? '사망' : '종료', sub: `점수 ${s.get(S.SCORE)} · Enter 로 다시 시작` } : null;
-    try { draw(g, s, { shot, message, ghostList: G ? ghosts(gSeed, s.get(S.TICK), s.get(S.X) / FP, s.get(S.Y) / FP) : [] }); } catch (e) { voidRun('render:' + e.message); }
+      : state === 'over' ? { title: dead ? '사망' : '종료', sub: `점수 ${score} · 화면을 누르거나 Enter 로 다시 시작` } : null;
+    const show = () => draw(g, s, { shot, message, ghostList: G ? ghosts(gSeed, s.get(S.TICK), s.get(S.X) / FP, s.get(S.Y) / FP) : [] });
+    try { G ? s.use(show) : show(); } catch (e) { voidRun('render:' + e.message); }
   }
   raf(paint);
 }
@@ -110,13 +112,14 @@ async function boot(d) {
   g = d.canvas.getContext('2d'); saves = d.saves || [];
   if (G) {
     const h = firstHook(workerNatives()); if (h) return voidRun('worker-hook:' + h);
-    const text = await (await fetch(self.location.href)).text(); if (displaced(text, () => new Error('@@A'), '@@A')) return voidRun('worker-displaced');
+    const text = sourceOf(__w); if (displaced(text, () => new Error('@@A'), '@@A')) return voidRun('worker-displaced');
     const own = hashText(KEY, text);
     recKey = mac(KEY, own); const nonce = [rand(), rand()];
     key = mac(recKey, [...d.nonce, ...nonce]);
-    witness = new Worker(URL.createObjectURL(new Blob([__WITNESS_SRC__], { type: 'text/javascript' })));
+    const wSrc = __WITNESS_SRC__;
+    witness = new Worker(URL.createObjectURL(new Blob([wSrc], { type: 'text/javascript' })));
     witness.onerror = () => voidRun('witness-error');
-    const wHash = hashText(KEY, __WITNESS_SRC__), wn = [rand(), rand()];
+    const wHash = hashText(KEY, wSrc.slice(0, wSrc.lastIndexOf('\n'))), wn = [rand(), rand()];
     await new Promise((ok) => {
       witness.onmessage = (e) => {
         const r = e.data;

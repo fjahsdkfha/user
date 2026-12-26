@@ -1,4 +1,4 @@
-// 40x24 타일 맵. '#' = 벽, 'L' = 벽 조명(적과 같은 색의 장식 = 픽셀봇 미끼).
+// 40x24 타일 맵. '#' = 벽, 'L' = 벽 조명(적과 같은 색의 장식. 색만 찾는 단순 봇을 헷갈리게 한다).
 export const TILE = 32, COLS = 40, ROWS = 24, FP = 256;
 export const W = TILE * COLS, H = TILE * ROWS;
 const ROWS_SRC = [

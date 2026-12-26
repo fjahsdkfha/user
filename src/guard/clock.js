@@ -31,3 +31,22 @@ export class TimerProbe {
     if (this._s >= 2) this._bad('timer-vs-clock');
   }
 }
+
+// 사운드카드 시계: 오디오 장치의 수정 발진기가 재생 속도를 정하므로 프로세스 시계를 조작해도 따라 변하지 않는다.
+// 끊김(underrun)은 오디오를 "불규칙하게 늦출" 뿐이므로, 비율이 일정하게 어긋날 때만 조작으로 본다.
+export class AudioClock {
+  constructor() { this._t = null; this._r = []; this._min = Infinity; this._prev = null; this.rate = 0; }
+  reset() { this._t = null; this._r = []; this._min = Infinity; this._prev = null; }
+  add(nowMs, audioMs) {
+    const off = nowMs - audioMs;
+    if (this._t === null) this._t = nowMs;
+    if (nowMs - this._t >= 1500) {
+      if (this._prev !== null) { this.rate = (this._min - this._prev) / (nowMs - this._t); this._r.push(this.rate); if (this._r.length > 3) this._r.shift(); }
+      this._prev = this._min; this._min = Infinity; this._t = nowMs;
+    }
+    if (off < this._min) this._min = off;
+    const r = this._r; if (r.length < 3) return false;
+    const lo = Math.min(...r), hi = Math.max(...r);
+    return (lo > 0.05 || hi < -0.05) && hi - lo < 0.04 && hi < 0.98; // 0.98 이상 = 오디오가 아예 멈춘 상태
+  }
+}

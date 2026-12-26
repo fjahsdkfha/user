@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PlainStore, S, stateHash, summary, handInput } from '../src/sim/core.js';
+import { PlainStore, S, stateHash, summary } from '../src/sim/core.js';
 import { Sim, EPOCH, secretOf, newHand, applyMsg } from '../src/sim/epoch.js';
 import { SealedStore } from '../src/guard/store.js';
 import { seal, verify } from '../src/guard/record.js';
@@ -25,7 +25,7 @@ function audited(cheat) {
   for (let t = 0; t < EPOCH * 6 && !a.bad; t++) {
     if (t % 7 === 0) { const p = 1 + ((t >> 6) % 2) | (1 << 2) | ((400 + t) << 5) | (300 << 16); a.sent(++seq, 0, p); applyMsg(h, 0, p); }
     if (t % EPOCH === 0) eps.push({ inputs: [], seqs: [] });
-    const e = eps.at(-1), x = cheat === 'aim' && t > 200 ? handInput(sim.s, h) ^ (9 << 4) : handInput(sim.s, h); e.inputs.push(x); e.seqs.push(seq); sim.step(x);
+    const e = eps.at(-1), x = cheat === 'aim' && t > 200 ? h.w ^ (9 << 5) : h.w; e.inputs.push(x); e.seqs.push(seq); sim.step(x);
     if (cheat === 'hp' && t === 200) sim.s.set(S.HP, 9999); const n = t + 1;
     if (n % 3 === 0) a.hud(summary(sim.s)); if (n % EPOCH === 0 && n / EPOCH >= 2 && cheat !== 'silent') a.reveal({ k: n / EPOCH - 2, secret: sec(n / EPOCH - 2), ...eps[n / EPOCH - 2] });
   }

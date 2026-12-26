@@ -1,6 +1,6 @@
 // 결정론적 시뮬레이션. 같은 (seed, 입력열) 이면 어디서 돌려도 같은 결과가 나온다.
-// 입력은 "이동 방향 + 조준각 + 발사" 뿐이라 텔레포트/무적/돈 추가는 입력으로 표현할 방법이 없다.
-import { TILE, COLS, FP, solid, open, isSolidPx } from './map.js';
+// 입력은 "이동 방향 + 커서 위치 + 발사" 뿐이라 텔레포트/무적/돈 추가는 입력으로 표현할 방법이 없다.
+import { TILE, COLS, FP, W, H, solid, open, isSolidPx } from './map.js';
 
 export const TICK_HZ = 60, TICK_MS = 1000 / 60;
 export const ANG = 4096;
@@ -14,9 +14,18 @@ const SIN = new Int32Array(ANG);
 for (let i = 0; i < ANG; i++) SIN[i] = Math.round(Math.sin((i / ANG) * 2 * Math.PI) * 16384);
 export const sinA = (a) => SIN[a & 4095], cosA = (a) => SIN[(a + 1024) & 4095];
 
-export const pack = (mx, my, aim, fire) => ((mx + 1) & 3) | (((my + 1) & 3) << 2) | ((aim & 4095) << 4) | ((fire ? 1 : 0) << 16);
-export const IDLE = pack(0, 0, 0, 0);
-export const validInput = (i) => (i & 3) < 3 && ((i >> 2) & 3) < 3 && i >>> 17 === 0;
+/** 입력 단어: 이동 2+2비트, 발사 1, 커서 x 11 / y 10, 터치 1 */
+export const pack = (mx, my, cx, cy, fire, touch = 0) => ((mx + 1) & 3) | (((my + 1) & 3) << 2) | ((fire ? 1 : 0) << 4) | (cx << 5) | (cy << 16) | ((touch ? 1 : 0) << 26);
+export const IDLE = pack(0, 0, 0, 0, 0);
+export const curX = (i) => (i >> 5) & 2047, curY = (i) => (i >> 16) & 1023, isTouch = (i) => (i >> 26) & 1;
+export const validInput = (i) => i >>> 27 === 0 && (i & 3) < 3 && ((i >> 2) & 3) < 3 && curX(i) < W && curY(i) < H;
+/** 이번 틱의 조준각. 터치는 회전 속도를 틱당 4.5도로 제한한다 (터치 표시를 켜서 순간조준을 숨길 수 없다). */
+export function aimOf(s, i) {
+  const a = Math.round((Math.atan2(curY(i) - s.get(S.Y) / FP, curX(i) - s.get(S.X) / FP) / 6.283185307179586) * 4096) & 4095;
+  if (!isTouch(i)) return a;
+  const old = s.get(S.AIM), d = ((a - old + 6144) & 4095) - 2048;
+  return (old + Math.max(-51, Math.min(51, d))) & 4095;
+}
 
 export class PlainStore {
   constructor() { this.a = new Int32Array(SIZE); }
@@ -63,7 +72,7 @@ export function enemyVisible(s, e) {
 export function step(s, input) {
   if (s.get(S.OVER)) return;
   s.set(S.TICK, s.get(S.TICK) + 1);
-  const mx = (input & 3) - 1, my = ((input >> 2) & 3) - 1, aim = (input >> 4) & 4095, fire = (input >> 16) & 1;
+  const mx = (input & 3) - 1, my = ((input >> 2) & 3) - 1, aim = aimOf(s, input), fire = (input >> 4) & 1;
   s.set(S.AIM, aim);
   // 이동
   let x = s.get(S.X), y = s.get(S.Y);
@@ -136,8 +145,6 @@ export function stateHash(s) {
   for (let i = 0; i < SIZE; i++) { h = Math.imul(h ^ s.get(i), 0x01000193); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 13; }
   return h | 0;
 }
-/** 손 상태(이동/커서/발사) + 현재 위치 → 틱 입력 */
-export const handInput = (s, h) => pack(h.mv[0], h.mv[1], Math.round((Math.atan2(h.cur[1] - s.get(S.Y) / FP, h.cur[0] - s.get(S.X) / FP) / 6.283185307179586) * 4096) & 4095, h.fire);
 export const summary = (s) => ({
   tick: s.get(S.TICK), hp: s.get(S.HP), ammo: s.get(S.AMMO), gold: s.get(S.GOLD), score: s.get(S.SCORE), kills: s.get(S.KILLS),
   shots: s.get(S.SHOTS), hits: s.get(S.HITS), over: s.get(S.OVER), x: Math.round(s.get(S.X) / FP), y: Math.round(s.get(S.Y) / FP),

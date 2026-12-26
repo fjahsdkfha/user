@@ -22,7 +22,7 @@ function frame() {
   if (game.state === 'run') while (acc >= TICK_MS && game.state === 'run') {
     acc -= TICK_MS; const i = game.input;
     i.mx = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0); i.my = (keys.KeyS ? 1 : 0) - (keys.KeyW ? 1 : 0);
-    step(s, pack(i.mx, i.my, Math.round((Math.atan2(i.cy - player.y / FP, i.cx - player.x / FP) / 6.283185307) * 4096) & 4095, i.fire)); if (s.get(S.OVER)) end();
+    step(s, pack(i.mx, i.my, Math.max(0, Math.min(map.W - 1, Math.round(i.cx))), Math.max(0, Math.min(map.H - 1, Math.round(i.cy))), i.fire)); if (s.get(S.OVER)) end();
   } else acc = 0;
   if (game.state !== 'ready') draw(g, s, { ghostList: game.enemies().filter((e) => e.hp > 0).map((e) => [e.x, e.y]) }); // 흔한 실수: 안개로 덮기 전에 적을 모두 그린다
   Object.assign(hud.dataset, summary(s), { state: game.state, best: save().best, bank: save().gold });
@@ -33,3 +33,4 @@ const aim = (e) => { const r = canvas.getBoundingClientRect(); game.input.cx = (
 addEventListener('mousemove', aim); addEventListener('mousedown', (e) => { aim(e); if (game.state !== 'run') start(); game.input.fire = 1; }); addEventListener('mouseup', () => (game.input.fire = 0));
 addEventListener('keydown', (e) => { if (e.code === 'Enter' && game.state !== 'run') start(); if (e.code === 'KeyQ') end(); keys[e.code] = 1; }); addEventListener('keyup', (e) => (keys[e.code] = 0));
 frame();
+document.getElementById('end').onclick = end;
