@@ -3,7 +3,7 @@
 import { mac, macEq } from '../guard/mac.js';
 import { firstHook, mainNatives } from '../guard/natives.js';
 import { Auditor } from '../guard/audit.js';
-import { AudioClock } from '../guard/clock.js';
+import { AudioClock, DriftMeter } from '../guard/clock.js';
 import { verify } from '../guard/record.js';
 import { pack } from '../sim/core.js';
 import { W, H } from '../sim/map.js';
@@ -29,7 +29,7 @@ import { W, H } from '../sim/map.js';
   const nonce = [...crypto.getRandomValues(new Int32Array(2))];
   const load = () => { try { return JSON.parse(localStorage.getItem('runs')) || []; } catch { return []; } };
   const store = (r) => { try { localStorage.setItem('runs', JSON.stringify([...load(), r].slice(-20))); } catch { /* 저장이 막힌 환경 */ } };
-  const audit = new Auditor(), clock = new AudioClock();
+  const audit = new Auditor(), clock = new AudioClock(); let line = new DriftMeter();
   let key = null, recKey = null, seq = 0, keys = {}, fire = 0, cx = 0, cy = 0, quiet = 0, touch = 0, stickMove = null, stickAim = null, audio = null;
   const audited = () => { if (G && audit.bad) voided(audit.bad); return dead(); };
   stop = () => { try { say(1, 3); } catch {} canvas.style.filter = 'grayscale(1) brightness(.5)'; };
@@ -68,7 +68,7 @@ import { W, H } from '../sim/map.js';
   listen(window, 'keydown', (e) => { if (e.code === 'Enter') return start(); if (e.code === 'KeyQ') return say(4, 0); if (!e.repeat) { keys[e.code] = 1; input(); } });
   listen(window, 'keyup', (e) => { keys[e.code] = 0; input(); });
   listen(window, 'blur', () => { release(); input(); });
-  listen(document, 'visibilitychange', () => { release(); clock.reset(); say(document.hidden ? 2 : 3, 0); });
+  listen(document, 'visibilitychange', () => { release(); clock.reset(); line = new DriftMeter(); say(document.hidden ? 2 : 3, 0); });
   // 터치: 왼쪽 스틱 이동, 오른쪽 스틱 조준+발사. 회전 속도 제한은 시뮬레이션 규칙(aimOf)이 강제한다
   const aimStick = () => {
     if (!stickAim) return; const x = +hud.dataset.x, y = +hud.dataset.y, dx = stickAim.x, dy = stickAim.y; if (!(x > 0)) return;
@@ -88,7 +88,9 @@ import { W, H } from '../sim/map.js';
   listen($('end'), 'click', () => say(4, 0));
 
   // ── 주기 점검 ──
-  const beat = () => { input(); if (audio && audio.state === 'running' && hud.dataset.state === 'run' && clock.add(now(), audio.currentTime * 1000)) voided('audio-clock'); later(beat, 100); }; beat();
+  const beat = () => { input();
+    const tl = document.timeline?.currentTime; if (G && hud.dataset.state === 'run' && !document.hidden && typeof tl === 'number' && line.add(now(), tl)) voided('clock-timeline');
+    if (audio && audio.state === 'running' && hud.dataset.state === 'run' && clock.add(now(), audio.currentTime * 1000)) voided('audio-clock'); later(beat, 100); }; beat();
   if (G) { const chk = () => {
     const h = firstHook(mainNatives()); if (h) { say(1, 1); return voided('main-hook:' + h); }
     if (hud.dataset.state === 'run' && !document.hidden && ++quiet > 5) return voided('audit-silent');

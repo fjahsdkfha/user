@@ -22,15 +22,21 @@ const perp = (aim, dx, dy) => { const c = cosA(aim) / 16384, s = sinA(aim) / 163
 
 export class Behavior {
   constructor(seed) {
-    this._seed = seed; this._aims = new Int32Array(16); this._n = 0; this._prevFire = 0; this._inside = -99; this._lastOut = 0; this._lastMiss = -999;
+    this._seed = seed; this._aims = new Int32Array(16); this._n = 0; this._prevFire = 0; this._inside = -99; this._lastOut = 0; this._lastMiss = -999; this._pos = []; this._hop = -99;
     this._seen = new Int32Array(EN).fill(-1); this._lost = new Int32Array(EN).fill(-999); this._pend = new Int32Array(EN);
     this.motion = new Motion(); this._errs = []; this._lock = 0; this._lockBear = 0; this._lastBear = -1;
-    this.c = { shots: 0, onTarget: 0, snap: 0, react: 0, fastReact: 0, trig: 0, trigAll: 0, lock: 0, blind: 0 };
+    this.c = { shots: 0, onTarget: 0, snap: 0, react: 0, fastReact: 0, trig: 0, trigAll: 0, lock: 0, blind: 0, hop: 0, hopAny: 0 };
   }
   /** step() 직전 상태와 이번 입력을 관찰한다. */
   observe(s, input) {
     const c = this.c, n = this._n++, aim = aimOf(s, input), fire = (input >> 4) & 1;
-    if (!isTouch(input)) this.motion.push(curX(input), curY(input));
+    if (!isTouch(input)) {
+      this.motion.push(curX(input), curY(input));
+      // 멈춰 있던 커서가 2틱(33ms) 안에 60px 넘게 이동했는가. 손은 이만큼 빨리 가속하지 못한다
+      const P = this._pos, k = (i) => P[(n - i + 800) % 8] || [curX(input), curY(input)], d = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1]);
+      P[n % 8] = [curX(input), curY(input)];
+      if (n > 8 && d(k(0), k(2)) > 60 && d(k(2), k(4)) < 4 && d(k(4), k(6)) < 4) this._hop = n;
+    }
     const px = s.get(S.X) / FP, py = s.get(S.Y) / FP;
     const back = (k) => this._aims[(n - k + 1600) & 15];
     let bestE = -1, bestP = Infinity, bx = 0, by = 0;
@@ -51,7 +57,7 @@ export class Behavior {
     } else { this._lock = 0; this._lockBear = 0; this._lastBear = -1; }
 
     if (fire && s.get(S.COOL) === 0 && s.get(S.AMMO) > 0) {
-      c.shots++;
+      c.shots++; if (n - this._hop <= 4) { c.hopAny++; if (on) c.hop++; this._hop = -99; }
       if (on) {
         c.onTarget++;
         if (bx * bx + by * by > 80 * 80) { this._errs.push(bestP); if (this._errs.length > 40) this._errs.shift(); }
@@ -75,6 +81,8 @@ export class Behavior {
     if (c.fastReact >= 6 && c.fastReact >= 0.4 * c.react) return 'aim-reaction';
     if (c.trig >= 7 && c.trig >= 0.4 * c.trigAll) return 'triggerbot';
     if (this.motion.bot) return 'motion';
+    // 실제 사람 10명: 멈춤→순간이동→즉시 발사는 전체 사격의 2% 이하
+    if (c.hop >= 4 && c.hop >= 0.2 * c.onTarget) return 'aim-hop';
     if (c.lock >= 3) return 'aim-lock';
     if (c.blind >= 10 && c.blind >= 0.5 * c.shots) return 'decoy-ghost';
     if (this._errs.length >= 20) { const e = [...this._errs].sort((a, b) => a - b); if (e[e.length >> 1] < 0.6) return 'aim-precision'; }

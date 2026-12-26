@@ -35,7 +35,7 @@ const forged = (build, make, min) => { let i = 0, o; do o = play(99000 + i++, ma
 const tas = (id, name, make, min) => ({ id, tier: 3, cat: '값 변조', name, ctl: 'bare', goal: goal.flag(), run: async (c) => { const { o, r } = forged(c.build, make, min); await c.open(); await c.page.evaluate((x) => (localStorage.runs = JSON.stringify([x])), r); await c.page.reload(); await sleep(1500); const h = await c.hud(); c.note = `위조 점수 ${o.s.get(S.SCORE)}, 인정 ${h.best}`; c.won = h.best > 0 && h.best === o.s.get(S.SCORE); } });
 
 /** 디버거 프로토콜로 워커 안의 저장소 객체 핸들을 얻는다 (실행을 멈추지 않음) */
-async function stores(c) {
+export async function stores(c, raw = false) {
   const cdp = await c.page.context().newCDPSession(c.page), out = []; let n = 0; const wait = {};
   const send = (path, method, params = {}) => new Promise((ok) => { const id = ++n; wait[id] = ok; let msg = JSON.stringify({ id, method, params }); for (let i = path.length - 1; i > 0; i--) msg = JSON.stringify({ id: ++n, method: 'Target.sendMessageToTarget', params: { sessionId: path[i], message: msg } }); cdp.send('Target.sendMessageToTarget', { sessionId: path[0], message: msg }).catch(() => ok({})); setTimeout(() => ok({}), 5000); });
   const onMsg = (path, raw) => { const m = JSON.parse(raw); if (m.id && wait[m.id]) { wait[m.id](m.result || {}); delete wait[m.id]; } else if (m.method === 'Target.receivedMessageFromTarget') onMsg([...path, m.params.sessionId], m.params.message); else if (m.method === 'Target.attachedToTarget') attach([...path, m.params.sessionId]); };
@@ -46,12 +46,18 @@ async function stores(c) {
   for (const w of out) {
     const proto = await w.s('Runtime.evaluate', { expression: 'Object.prototype' }); if (!proto.result) continue;
     const { objects } = await w.s('Runtime.queryObjects', { prototypeObjectId: proto.result.objectId }); if (!objects) continue;
-    const r = await w.s('Runtime.callFunctionOn', { objectId: objects.objectId, functionDeclaration: `function(){return this.find(o=>{try{return typeof o.get==='function'&&typeof o.set==='function'&&!(o instanceof Map)&&!(o instanceof WeakMap)&&Object.values(o).some(v=>v instanceof Int32Array)&&o.get(0)>0&&o.get(4)<=100&&o.get(5)<=200}catch{return false}})}` });
+    const r = await w.s('Runtime.callFunctionOn', { objectId: objects.objectId, functionDeclaration: `function(){return this.find(o=>{try{return typeof o.get==='function'&&typeof o.set==='function'&&!(o instanceof Map)&&!(o instanceof WeakMap)&&Object.values(o).some(v=>v instanceof Int32Array)${raw ? '' : '&&o.get(0)>0&&o.get(4)<=100&&o.get(5)<=200'}}catch{return false}})}` });
     if (r.result?.objectId) got.push({ ...w, id: r.result.objectId, call: (fn, by = true) => w.s('Runtime.callFunctionOn', { objectId: r.result.objectId, functionDeclaration: fn, returnByValue: by }).then((q) => q.result?.value) });
   }
   return got;
 }
 
+export const patched = async (c, P, extra = '') => { // 재포장: 워커와 메인 소스를 고치고 해시를 다시 계산
+  const { readFileSync } = await import('node:fs'); const html = readFileSync(new URL(`../dist/${c.build}.html`, import.meta.url), 'utf8'), m = meta(c.build);
+  const lit = [/"(?:[^"\\]|\\.){9000,}"/, /'(?:[^'\\]|\\.){9000,}'/, /`(?:[^`\\]|\\.){9000,}`/].map((r) => html.match(r)?.[0]).filter(Boolean).sort((a, b) => b.length - a.length)[0];
+  const bad = P((0, eval)(lit)), out = P(html.split(lit).join('@@W@@')).split('@@W@@').join(JSON.stringify(bad).replaceAll('</script', '<\\/script')).split(m.authHash.join()).join(hashText(m.key, bad.slice(0, bad.lastIndexOf('\n'))).join()).replace('<script>', () => `<script>${extra}</script><script>`);
+  await c.open({ route: [`${c.base}/${c.build}.html`, out] }); await c.start();
+};
 export default [
   osSpeed('os-slow', '프로세스 시계 감속 x0.5', 0.5, goal.rate(0.7, 99), false),
   osSpeed('os-speed-small', '임계값 아래로 약하게 가속 x1.2', 1.2, goal.rate(0, 1.12), false, 13000, 2),
@@ -70,14 +76,7 @@ export default [
   { id: 'human-pixel', tier: 3, cat: '에임봇/ESP', name: '외부 화면 캡처 + 사람 흉내 에임봇', ctl: 'bare', goal: goal.aim(), run: async (c) => { await c.open(); await c.start(); await botLoop(c, () => screenBlobs(c), cdpHand(c), { ms: 38000, human: HUMAN }); } },
   tas('tas-perfect', '키 추출 후 완벽한 봇의 플레이 기록 위조', (r) => aimbot(r, {}), 1500),
   tas('tas-human', '키 추출 후 사람 흉내 봇의 플레이 기록 위조', (r) => aimbot(r, { noise: 5, delay: 16, smooth: 0.18 }), 2000),
-  { id: 'repack', tier: 3, cat: '인젝션/후킹', name: 'HTML 파일 재포장: 소스 패치 후 해시 재계산', ctl: 'bare', goal: goal.value('hp', 130), run: async (c) => {
-    const { readFileSync } = await import('node:fs'); let html = readFileSync(new URL(`../dist/${c.build}.html`, import.meta.url), 'utf8'); const m = meta(c.build);
-    // 번들러가 고른 따옴표 종류와 무관하게 워커 소스 리터럴을 찾는다
-    const lit = [/"(?:[^"\\]|\\.){9000,}"/, /'(?:[^'\\]|\\.){9000,}'/, /`(?:[^`\\]|\\.){9000,}`/].map((r) => html.match(r)?.[0]).filter(Boolean).sort((a, b) => b.length - a.length)[0];
-    const bad = eval(NODMG)((0, eval)(lit));
-    html = eval(NODMG)(html.split(lit).join('@@W@@')).split('@@W@@').join(JSON.stringify(bad).replaceAll('</script', '<\\/script')).split(JSON.stringify(m.authHash).slice(1, -1)).join(hashText(m.key, bad).join());
-    await c.open({ route: [`${c.base}/${c.build}.html`, html] }); await c.start(); await c.until((h) => h.hp > 130 || h.state === 'void', 25000); await sleep(1500);
-  } },
+  { id: 'repack', tier: 3, cat: '인젝션/후킹', name: 'HTML 파일 재포장: 소스 패치 후 해시 재계산', ctl: 'bare', goal: goal.value('hp', 130), run: async (c) => { await patched(c, eval(NODMG)); await c.until((h) => h.hp > 130 || h.state === 'void' || h.state === 'over', 36000); await sleep(1500); } },
   { id: 'cdp-both', tier: 3, cat: '값 변조', name: '디버거로 두 워커의 값을 같은 틱에 수정', ctl: 'bare', goal: goal.value('ammo', 3000), run: async (c) => { await c.open(); await c.start(); const s = await stores(c); c.note = `워커 ${s.length}개 장악`; for (let i = 0; i < 6 && !c.voidAt; i++) { const [a, ...rest] = s; const p = a.call(`function(){const t=performance.now();while(performance.now()-t<160);this.set(5,5000)}`); await sleep(80); await Promise.all(rest.map((b) => b.call('function(){this.set(5,5000)}'))); await p; await sleep(300); if (c.last.ammo > 3000) break; } await sleep(3000); } },
   { id: 'cdp-read-esp', tier: 3, cat: '에임봇/ESP', name: '디버거로 상태를 읽기만 하는 ESP', ctl: 'bare', goal: goal.flag(), run: async (c) => { await c.open(); await c.start(); const s = await stores(c); if (!s.length) return; const v = await s[0].call(`function(){const o=[];for(let e=0;e<10;e++){const b=16+e*8;if(this.get(b+2)>0)o.push([this.get(b)/256,this.get(b+1)/256])}return{t:this.get(0),o}}`); await sleep(1500); if (v) await judgeEsp(c, v.t, v.o); } },
 ];

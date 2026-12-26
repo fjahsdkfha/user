@@ -15,7 +15,7 @@ const rand = () => crypto.getRandomValues(new Int32Array(1))[0];
 
 let g, s, sim, seed, seq = 0, epochs = [], gSeed = 0, key = KEY, recKey = KEY, state = 'boot', reason = '', hand = newHand(), shot = 0;
 let last = 0, acc = 0, paused = false, batch = [], witness, lastAck = 0, log, ending = false, saves = [];
-const mainClock = new DriftMeter();
+const mainClock = new DriftMeter(), ownClock = new DriftMeter();
 
 function voidRun(why) {
   if (state === 'void') return;
@@ -139,6 +139,7 @@ async function boot(d) {
 }
 self.onmessage = (e) => {
   if (!e.isTrusted) return voidRun('synthetic-message');
+  if (G && state === 'run' && e.timeStamp > 0 && ownClock.add(now(), e.timeStamp)) return voidRun('clock-event');
   const d = e.data;
   if (d.t === 'boot' && state === 'boot') { boot(d).catch((x) => voidRun('boot:' + x.message)); loop(); paint(); } else if (d.w) onMain(d.w, d.m);
 };

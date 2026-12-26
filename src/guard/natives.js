@@ -16,7 +16,7 @@ function frames(f) {
   let r = null;
   try {
     // 전역 Error 가 바꿔치기되지 않았는지: 엔진이 직접 던진 예외의 부모 생성자와 비교
-    try { null.x; } catch (e) { if (Object.getPrototypeOf(Object.getPrototypeOf(e)) !== Error.prototype || Error.prototype.constructor !== Error) return null; }
+    try { null.x; } catch (e) { if (Object.getPrototypeOf(Object.getPrototypeOf(e)) !== Error.prototype || Error.prototype.constructor !== Error || Object.getPrototypeOf(TypeError) !== Error || Object.getPrototypeOf(RangeError) !== Error) return null; }
     Error.stackTraceLimit = 50; Error.prepareStackTrace = mine;
     if (Object.getOwnPropertyDescriptor(Error, 'prepareStackTrace').value !== mine) return null;
     r = f();
