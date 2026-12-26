@@ -1,0 +1,50 @@
+[
+ {
+  "id": "inj-nodamage",
+  "tier": 2,
+  "cat": "인젝션/후킹",
+  "name": "워커 소스 패치: 피해를 회복으로",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 17319
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 143,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 142,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 128,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 143,
+   "result": "탐지"
+  }
+ }
+]
