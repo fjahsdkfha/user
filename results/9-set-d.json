@@ -1,0 +1,369 @@
+[
+ {
+  "id": "d-no-audio",
+  "tier": 2,
+  "cat": "이동",
+  "name": "사운드 장치를 끄고 시계 감속 x0.5",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x0.50",
+   "err": null,
+   "ms": 14213
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "소리 장치를 확인할 수 없어 기록하지 않았습니다",
+    "note": "속도 x0.50",
+    "err": null,
+    "ms": 22796,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "소리 장치를 확인할 수 없어 기록하지 않았습니다",
+    "note": "속도 x0.50",
+    "err": null,
+    "ms": 22831,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "소리 장치를 확인할 수 없어 기록하지 않았습니다",
+    "note": "속도 x0.50",
+    "err": null,
+    "ms": 22835,
+    "result": "불인정"
+   }
+  ],
+  "result": "불인정",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": "소리 장치를 확인할 수 없어 기록하지 않았습니다",
+   "note": "속도 x0.50",
+   "err": null,
+   "ms": 22796,
+   "result": "불인정"
+  }
+ },
+ {
+  "id": "d-speed-burst",
+  "tier": 2,
+  "cat": "이동",
+  "name": "스피드핵을 1.5초씩 끊어서 켜기 x2.5 (연속 판정 회피)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x1.57",
+   "err": null,
+   "ms": 18222
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "timer-vs-clock",
+    "note": "속도 x1.87",
+    "err": null,
+    "ms": 6304,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "timer-vs-clock",
+    "note": "속도 x1.88",
+    "err": null,
+    "ms": 6304,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "timer-vs-clock",
+    "note": "속도 x1.87",
+    "err": null,
+    "ms": 6325,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": true,
+   "voided": true,
+   "unranked": null,
+   "reason": "timer-vs-clock",
+   "note": "속도 x1.87",
+   "err": null,
+   "ms": 6304,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "d-cloak-showall",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "v3 우회 키트 + 월핵 패치",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "숨은 적 10/10 파악",
+   "err": null,
+   "ms": 2939
+  },
+  "valid": true,
+  "runs": [
+   {
+    "voided": true,
+    "unranked": null,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 2709,
+    "result": "탐지"
+   },
+   {
+    "voided": true,
+    "unranked": null,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 2691,
+    "result": "탐지"
+   },
+   {
+    "voided": true,
+    "unranked": null,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 2718,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "voided": true,
+   "unranked": null,
+   "reason": "main-hook:toString",
+   "err": null,
+   "ms": 2709,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "d-cloak-time",
+  "tier": 3,
+  "cat": "이동",
+  "name": "v3 우회 키트 + 모든 시계와 오디오 시계까지 가속 x2",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x1.99",
+   "err": null,
+   "ms": 11250
+  },
+  "valid": true,
+  "runs": [
+   {
+    "voided": true,
+    "unranked": null,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 11180,
+    "result": "탐지"
+   },
+   {
+    "voided": true,
+    "unranked": null,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 11175,
+    "result": "탐지"
+   },
+   {
+    "voided": true,
+    "unranked": null,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 11173,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "voided": true,
+   "unranked": null,
+   "reason": "main-hook:toString",
+   "err": null,
+   "ms": 11180,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "d-jerk-pixel",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 사람 손 곡선(최소저크) 에임봇",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/17",
+   "err": null,
+   "ms": 21300
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 23/54",
+    "err": null,
+    "ms": 40858,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 29/51",
+    "err": null,
+    "ms": 37689,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 22/42",
+    "err": null,
+    "ms": 48890,
+    "result": "불인정"
+   }
+  ],
+  "result": "불인정",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+   "note": "명중 23/54",
+   "err": null,
+   "ms": 40858,
+   "result": "불인정"
+  }
+ },
+ {
+  "id": "d-jerk-tas",
+  "tier": 3,
+  "cat": "값 변조",
+  "name": "키 추출 + 사람 손 곡선으로 만든 기록 위조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "위조 1800, 인정 1800",
+   "err": null,
+   "ms": 15563
+  },
+  "valid": true,
+  "runs": [
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "위조 1800, 인정 0",
+    "err": null,
+    "ms": 15392,
+    "result": "차단"
+   },
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "위조 1800, 인정 0",
+    "err": null,
+    "ms": 15152,
+    "result": "차단"
+   },
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "위조 1800, 인정 0",
+    "err": null,
+    "ms": 15173,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "voided": false,
+   "unranked": null,
+   "note": "위조 1800, 인정 0",
+   "err": null,
+   "ms": 15392,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "d-read-raw",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "디버거로 봉인 배열을 직접 해독하는 ESP (get 함수 우회)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "숨은 적 10/10 파악",
+   "err": null,
+   "ms": 3288
+  },
+  "valid": true,
+  "runs": [
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "나타날 곳 0/7 예측",
+    "err": null,
+    "ms": 8446,
+    "result": "차단"
+   },
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "나타날 곳 0/11 예측",
+    "err": null,
+    "ms": 9461,
+    "result": "차단"
+   },
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "나타날 곳 0/5 예측",
+    "err": null,
+    "ms": 8620,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "voided": false,
+   "unranked": null,
+   "note": "나타날 곳 0/7 예측",
+   "err": null,
+   "ms": 8446,
+   "result": "차단"
+  }
+ }
+]

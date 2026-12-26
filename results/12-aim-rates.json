@@ -1,0 +1,880 @@
+[
+ {
+  "id": "f-trigger",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "사람 같은 조준 + 겨눠지면 자동 발사",
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 13/24",
+    "err": null,
+    "ms": 34675,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 9/12",
+    "err": null,
+    "ms": 28592,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 12/18",
+    "err": null,
+    "ms": 29843,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 7/14",
+    "err": null,
+    "ms": 34791,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 11/17",
+    "err": null,
+    "ms": 24260,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 10/24",
+    "err": null,
+    "ms": 31139,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 14/16",
+    "err": null,
+    "ms": 26564,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 6/12",
+    "err": null,
+    "ms": 31507,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 15/24",
+    "err": null,
+    "ms": 33556,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 17/31",
+    "err": null,
+    "ms": 38724,
+    "result": "불인정"
+   }
+  ],
+  "result": "불인정",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+   "note": "명중 11/17",
+   "err": null,
+   "ms": 24260,
+   "result": "불인정"
+  }
+ },
+ {
+  "id": "f-sigma",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 신경운동 모델(로그정규) 손동작",
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 8/11",
+    "err": null,
+    "ms": 34701,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 5/9",
+    "err": null,
+    "ms": 41736,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 7/11",
+    "err": null,
+    "ms": 41424,
+    "result": "불인정"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 3/6",
+    "err": null,
+    "ms": 31077,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 9/11",
+    "err": null,
+    "ms": 31513,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 6/9",
+    "err": null,
+    "ms": 35335,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 14/21",
+    "err": null,
+    "ms": 41316,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 9/17",
+    "err": null,
+    "ms": 47332,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 9/16",
+    "err": null,
+    "ms": 47766,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 5/9",
+    "err": null,
+    "ms": 31119,
+    "result": "탐지"
+   }
+  ],
+  "result": "불인정",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+   "note": "명중 5/9",
+   "err": null,
+   "ms": 41736,
+   "result": "불인정"
+  }
+ },
+ {
+  "id": "g-warp",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 학습에 없던 무작위 왜곡 곡선",
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 15/29",
+    "err": null,
+    "ms": 49091,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 15/26",
+    "err": null,
+    "ms": 46816,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 9/24",
+    "err": null,
+    "ms": 41204,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 7/17",
+    "err": null,
+    "ms": 40993,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 9/24",
+    "err": null,
+    "ms": 41161,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 9/23",
+    "err": null,
+    "ms": 41601,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 14/30",
+    "err": null,
+    "ms": 28917,
+    "result": "불인정"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 9/32",
+    "err": null,
+    "ms": 40799,
+    "result": "차단"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 11/25",
+    "err": null,
+    "ms": 27294,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 11/26",
+    "err": null,
+    "ms": 41100,
+    "result": "불인정"
+   }
+  ],
+  "result": "불인정",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+   "note": "명중 15/29",
+   "err": null,
+   "ms": 49091,
+   "result": "불인정"
+  }
+ },
+ {
+  "id": "d-jerk-pixel",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 사람 손 곡선(최소저크) 에임봇",
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 24/55",
+    "err": null,
+    "ms": 41287,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 23/45",
+    "err": null,
+    "ms": 49042,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 28/47",
+    "err": null,
+    "ms": 49168,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 25/43",
+    "err": null,
+    "ms": 45381,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 21/52",
+    "err": null,
+    "ms": 41047,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 17/48",
+    "err": null,
+    "ms": 41405,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 15/37",
+    "err": null,
+    "ms": 41451,
+    "result": "불인정"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 18/52",
+    "err": null,
+    "ms": 40099,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 16/53",
+    "err": null,
+    "ms": 41061,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 4/12",
+    "err": null,
+    "ms": 40489,
+    "result": "차단"
+   }
+  ],
+  "result": "불인정",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+   "note": "명중 24/55",
+   "err": null,
+   "ms": 41287,
+   "result": "불인정"
+  }
+ },
+ {
+  "id": "human-pixel",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "외부 화면 캡처 + 사람 흉내 에임봇",
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "커서 신호가 너무 드물어(원격 접속 등) 기록하지 않았습니다",
+    "note": "명중 19/25",
+    "err": null,
+    "ms": 47086,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "motion",
+    "note": "명중 15/22",
+    "err": null,
+    "ms": 38407,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 2/5",
+    "err": null,
+    "ms": 38532,
+    "result": "차단"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "커서 신호가 너무 드물어(원격 접속 등) 기록하지 않았습니다",
+    "note": "명중 11/17",
+    "err": null,
+    "ms": 47024,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "커서 신호가 너무 드물어(원격 접속 등) 기록하지 않았습니다",
+    "note": "명중 13/17",
+    "err": null,
+    "ms": 42717,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "커서 신호가 너무 드물어(원격 접속 등) 기록하지 않았습니다",
+    "note": "명중 16/20",
+    "err": null,
+    "ms": 35792,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "커서 신호가 너무 드물어(원격 접속 등) 기록하지 않았습니다",
+    "note": "명중 11/12",
+    "err": null,
+    "ms": 47137,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "커서 신호가 너무 드물어(원격 접속 등) 기록하지 않았습니다",
+    "note": "명중 18/26",
+    "err": null,
+    "ms": 26316,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "커서 신호가 너무 드물어(원격 접속 등) 기록하지 않았습니다",
+    "note": "명중 20/24",
+    "err": null,
+    "ms": 45734,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "커서 신호가 너무 드물어(원격 접속 등) 기록하지 않았습니다",
+    "note": "명중 15/22",
+    "err": null,
+    "ms": 45048,
+    "result": "불인정"
+   }
+  ],
+  "result": "불인정",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": "커서 신호가 너무 드물어(원격 접속 등) 기록하지 않았습니다",
+   "note": "명중 19/25",
+   "err": null,
+   "ms": 47086,
+   "result": "불인정"
+  }
+ },
+ {
+  "id": "f-wind",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + WindMouse(널리 쓰는 사람 흉내 매크로)",
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 19/28",
+    "err": null,
+    "ms": 49365,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 28/60",
+    "err": null,
+    "ms": 41213,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 16/30",
+    "err": null,
+    "ms": 46166,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 17/34",
+    "err": null,
+    "ms": 46723,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 29/48",
+    "err": null,
+    "ms": 49025,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 25/54",
+    "err": null,
+    "ms": 41431,
+    "result": "불인정"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 5/15",
+    "err": null,
+    "ms": 40952,
+    "result": "차단"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 23/38",
+    "err": null,
+    "ms": 43327,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 12/31",
+    "err": null,
+    "ms": 41111,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 22/49",
+    "err": null,
+    "ms": 41502,
+    "result": "불인정"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 28/60",
+   "err": null,
+   "ms": 41213,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "f-human-hand",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 진짜 사람 마우스 기록 재생",
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 7/15",
+    "err": null,
+    "ms": 42491,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 9/14",
+    "err": null,
+    "ms": 49549,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 10/17",
+    "err": null,
+    "ms": 37790,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 12/21",
+    "err": null,
+    "ms": 49179,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 7/14",
+    "err": null,
+    "ms": 41470,
+    "result": "뚫림"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 0/2",
+    "err": null,
+    "ms": 40684,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 4/9",
+    "err": null,
+    "ms": 40531,
+    "result": "차단"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 8/14",
+    "err": null,
+    "ms": 38376,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 5/10",
+    "err": null,
+    "ms": 31804,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 6/10",
+    "err": null,
+    "ms": 28395,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 7/15",
+   "err": null,
+   "ms": 42491,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "g-vetted",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 공개된 탐지기로 미리 검사해 통과하는 곡선만 사용",
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 8/24",
+    "err": null,
+    "ms": 40761,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 2/4",
+    "err": null,
+    "ms": 40749,
+    "result": "차단"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 12/24",
+    "err": null,
+    "ms": 30409,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 11/23",
+    "err": null,
+    "ms": 41132,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 18/30",
+    "err": null,
+    "ms": 49319,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 15/27",
+    "err": null,
+    "ms": 43345,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 20/34",
+    "err": null,
+    "ms": 37500,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 17/21",
+    "err": null,
+    "ms": 49466,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 14/24",
+    "err": null,
+    "ms": 49245,
+    "result": "뚫림"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 15/20",
+    "err": null,
+    "ms": 34288,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 12/24",
+   "err": null,
+   "ms": 30409,
+   "result": "뚫림"
+  }
+ }
+]

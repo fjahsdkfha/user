@@ -1,0 +1,182 @@
+[
+ {
+  "id": "g-forge-hand",
+  "tier": 3,
+  "cat": "값 변조",
+  "name": "키 추출 + 진짜 사람 손 기록으로 만든 기록 위조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "위조 100 (300번 만에), 인정 100",
+   "err": null,
+   "ms": 7547
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "위조 110 (300번 만에), 인정 110",
+    "err": null,
+    "ms": 15823,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "위조 110 (300번 만에), 인정 110",
+   "err": null,
+   "ms": 15823,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "g-stick",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 휴대폰 화면 스틱 조작 봇",
+  "control": {
+   "won": false,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/28",
+   "err": null,
+   "ms": 35157
+  },
+  "valid": false,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 18/60",
+    "err": null,
+    "ms": 40356,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 12/60",
+    "err": null,
+    "ms": 40396,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 13/60",
+    "err": null,
+    "ms": 40472,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 18/60",
+   "err": null,
+   "ms": 40356,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "g-vetted",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 공개된 탐지기로 미리 검사해 통과하는 곡선만 사용",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 11/17",
+   "err": null,
+   "ms": 16439
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 18/24",
+    "err": null,
+    "ms": 48963,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 18/24",
+   "err": null,
+   "ms": 48963,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "g-warp",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 학습에 없던 무작위 왜곡 곡선",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/19",
+   "err": null,
+   "ms": 40650
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 10/26",
+    "err": null,
+    "ms": 39329,
+    "result": "불인정"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 2/6",
+    "err": null,
+    "ms": 40413,
+    "result": "차단"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 14/31",
+    "err": null,
+    "ms": 40809,
+    "result": "불인정"
+   }
+  ],
+  "result": "불인정",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+   "note": "명중 10/26",
+   "err": null,
+   "ms": 39329,
+   "result": "불인정"
+  }
+ }
+]

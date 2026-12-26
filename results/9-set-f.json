@@ -1,0 +1,464 @@
+[
+ {
+  "id": "f-cpu",
+  "tier": 2,
+  "cat": "이동",
+  "name": "CPU 를 일부러 느리게 해서 슬로모션으로 플레이",
+  "control": {
+   "won": false,
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x1.00",
+   "err": null,
+   "ms": 14519
+  },
+  "valid": false,
+  "runs": [
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "속도 x1.00",
+    "err": null,
+    "ms": 14551,
+    "result": "차단"
+   },
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "속도 x1.00",
+    "err": null,
+    "ms": 14598,
+    "result": "차단"
+   },
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "속도 x1.04",
+    "err": null,
+    "ms": 14565,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x1.00",
+   "err": null,
+   "ms": 14551,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "f-freeze",
+  "tier": 2,
+  "cat": "이동",
+  "name": "1초마다 프로세스를 얼려 생각할 시간 벌기",
+  "control": {
+   "won": false,
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x1.00",
+   "err": null,
+   "ms": 15468
+  },
+  "valid": false,
+  "runs": [
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "속도 x1.00",
+    "err": null,
+    "ms": 23698,
+    "result": "차단"
+   },
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "속도 x1.00",
+    "err": null,
+    "ms": 23737,
+    "result": "차단"
+   },
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "속도 x1.01",
+    "err": null,
+    "ms": 23720,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x1.00",
+   "err": null,
+   "ms": 23698,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "f-trigger",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "사람 같은 조준 + 겨눠지면 자동 발사",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/13",
+   "err": null,
+   "ms": 20754
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 12/20",
+    "err": null,
+    "ms": 34849,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 21/29",
+    "err": null,
+    "ms": 36565,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 14/21",
+    "err": null,
+    "ms": 37934,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": true,
+   "voided": true,
+   "unranked": null,
+   "reason": "move-shape",
+   "note": "명중 12/20",
+   "err": null,
+   "ms": 34849,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "f-wind",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + WindMouse(널리 쓰는 사람 흉내 매크로)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/14",
+   "err": null,
+   "ms": 29167
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 34/51",
+    "err": null,
+    "ms": 49373,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 20/40",
+    "err": null,
+    "ms": 49252,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 25/47",
+    "err": null,
+    "ms": 48065,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 25/47",
+   "err": null,
+   "ms": 48065,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "f-forge-sigma",
+  "tier": 3,
+  "cat": "값 변조",
+  "name": "키 추출 + 신경운동 모델로 만든 기록 위조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "위조 910 (300번 만에), 인정 910",
+   "err": null,
+   "ms": 12146
+  },
+  "valid": true,
+  "runs": [
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "위조 910 (300번 만에), 인정 0",
+    "err": null,
+    "ms": 11175,
+    "result": "차단"
+   },
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "위조 910 (300번 만에), 인정 0",
+    "err": null,
+    "ms": 11492,
+    "result": "차단"
+   },
+   {
+    "voided": false,
+    "unranked": null,
+    "note": "위조 910 (300번 만에), 인정 0",
+    "err": null,
+    "ms": 10535,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "voided": false,
+   "unranked": null,
+   "note": "위조 910 (300번 만에), 인정 0",
+   "err": null,
+   "ms": 11175,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "f-human-hand",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 진짜 사람 마우스 기록 재생",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/13",
+   "err": null,
+   "ms": 35213
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 4/6",
+    "err": null,
+    "ms": 28299,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 4/8",
+    "err": null,
+    "ms": 31552,
+    "result": "차단"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 8/10",
+    "err": null,
+    "ms": 33190,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 8/10",
+   "err": null,
+   "ms": 33190,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "f-pen",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 펜 위장 + 사람 반응속도로 누른 채 따라가기",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/14",
+   "err": null,
+   "ms": 24731
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "펜이나 손가락으로 화면을 직접 찍어 기록하지 않았습니다",
+    "note": "명중 21/26",
+    "err": null,
+    "ms": 49204,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "펜이나 손가락으로 화면을 직접 찍어 기록하지 않았습니다",
+    "note": "명중 21/23",
+    "err": null,
+    "ms": 48389,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "펜이나 손가락으로 화면을 직접 찍어 기록하지 않았습니다",
+    "note": "명중 18/26",
+    "err": null,
+    "ms": 48272,
+    "result": "불인정"
+   }
+  ],
+  "result": "불인정",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": "펜이나 손가락으로 화면을 직접 찍어 기록하지 않았습니다",
+   "note": "명중 21/26",
+   "err": null,
+   "ms": 49204,
+   "result": "불인정"
+  }
+ },
+ {
+  "id": "f-sigma",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 신경운동 모델(로그정규) 손동작",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/17",
+   "err": null,
+   "ms": 41570
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 8/17",
+    "err": null,
+    "ms": 41512,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+    "note": "명중 11/14",
+    "err": null,
+    "ms": 48379,
+    "result": "불인정"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "unranked": null,
+    "reason": "move-shape",
+    "note": "명중 6/11",
+    "err": null,
+    "ms": 31362,
+    "result": "탐지"
+   }
+  ],
+  "result": "불인정",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": "손동작으로 사람인지 확인하지 못해 기록하지 않았습니다",
+   "note": "명중 11/14",
+   "err": null,
+   "ms": 48379,
+   "result": "불인정"
+  }
+ },
+ {
+  "id": "f-slow-all",
+  "tier": 3,
+  "cat": "이동",
+  "name": "브라우저와 소리 장치의 시계를 함께 느리게 x0.5",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x0.50",
+   "err": null,
+   "ms": 15744
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "속도 x0.50",
+    "err": null,
+    "ms": 24279,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x0.50",
+   "err": null,
+   "ms": 24279,
+   "result": "뚫림"
+  }
+ }
+]
