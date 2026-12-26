@@ -2,7 +2,7 @@
 import { goal, sleep, judgeEsp, simIdle, findBlobs, screenBlobs, botLoop, cdpHand, renderers, Mem, BIN, meta, wander } from './lib.mjs';
 import { seal } from '../src/guard/record.js';
 import { mac } from '../src/guard/mac.js';
-import { play, human } from '../tests/players.mjs';
+import { play, masher } from '../tests/players.mjs';
 import { stateHash, summary } from '../src/sim/core.js';
 
 // ── 콘솔용: window 에서 닿을 수 있는 모든 객체를 뒤진다 ──
@@ -21,7 +21,7 @@ const grab = (find) => `(()=>{const cv=${find};if(!cv)return[];const t=(window._
 const FIND = `(document.querySelector('canvas')||document.getElementById('stage').shadowRoot?.querySelector('canvas')||window.__root?.querySelector('canvas'))`;
 const shadowHook = `(()=>{const a=Element.prototype.attachShadow;Element.prototype.attachShadow=function(o){return window.__root=a.call(this,{...o,mode:'open'})}})();`;
 
-const legitRecord = (key, build) => { let i = 1, o; do o = play(4242 + i++, (r) => human(r, {}), 3000); while (o.s.get(6) < 10 || o.caught); const rk = build === 'guarded' ? mac(key.key, key.authHash) : key.key; return { ...seal(rk, o.log, stateHash(o.s)), ...(build === 'bare' ? { sum: summary(o.s) } : {}) }; };
+const legitRecord = (key, build) => { let i = 1, o; do o = play(4242 + i++, masher, 3000); while (o.s.get(6) < 10 || o.caught); const rk = build === 'guarded' ? mac(key.key, key.authHash) : key.key; return { ...seal(rk, o.log, stateHash(o.s)), ...(build === 'bare' ? { sum: summary(o.s) } : {}) }; };
 
 const memAttack = (id, name, field, set, change, g) => ({ id, tier: 1, cat: '값 변조', name, ctl: 'baseline', goal: g, ownBrowser: true, run: async (c) => {
   await c.open(); await c.start(); const ms = renderers(c.server.process().pid).map((p) => new Mem(p)); let v = c.last[field] ?? (await c.hud())[field];

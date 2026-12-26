@@ -1,9 +1,9 @@
 /* global __GUARD__, __KEY__, __WITNESS_SRC__, __w */
 // 권위 워커: 게임 상태의 유일한 소유자. 메인 스레드에는 픽셀과 HUD 숫자만 나간다.
 import { S, FP, TICK_MS, PlainStore, stateHash, summary } from '../sim/core.js';
-import { Sim, EPOCH, REVEAL_LAG, secretOf, ghostSeed, applyMsg, newHand } from '../sim/epoch.js';
+import { Sim, EPOCH, REVEAL_LAG, CHUNK, ghostSeed, applyMsg, newHand } from '../sim/epoch.js';
 import { SealedStore } from '../guard/store.js';
-import { ghosts } from '../guard/behavior.js';
+import { ghosts, dummies } from '../guard/behavior.js';
 import { mac, macEq, hashText } from '../guard/mac.js';
 import { firstHook, workerNatives, displaced, sourceOf } from '../guard/natives.js';
 import { DriftMeter, TimerProbe, METRONOME } from '../guard/clock.js';
@@ -14,7 +14,7 @@ const now = performance.now.bind(performance), later = self.setTimeout.bind(self
 const rand = () => crypto.getRandomValues(new Int32Array(1))[0];
 
 let g, s, sim, seed, seq = 0, epochs = [], gSeed = 0, key = KEY, recKey = KEY, state = 'boot', reason = '', hand = newHand(), shot = 0;
-let last = 0, acc = 0, paused = false, batch = [], witness, lastAck = 0, log, ending = false, saves = [];
+let last = 0, acc = 0, paused = false, batch = [], fresh = [], witness, lastAck = 0, log, ending = false, saves = [], last1 = null;
 const mainClock = new DriftMeter(), ownClock = new DriftMeter();
 
 function voidRun(why) {
@@ -27,24 +27,26 @@ const guardCall = (f) => { try { G && s ? s.use(f) : f(); } catch (e) { voidRun(
 function begin() {
   seed = G ? mac([rand(), rand()], [rand(), now() * 1000]) : [rand(), rand()]; gSeed = ghostSeed(seed); epochs = [];
   s = G ? new SealedStore(rand(), voidRun) : new PlainStore();
-  sim = new Sim(s, (k) => secretOf(seed, k)); batch = []; log = new RunLog(seed); if (G) s.close(); state = 'run'; ending = false; acc = 0; last = now(); lastAck = now();
+  log = new RunLog(seed); const L = log; sim = new Sim(s, (j) => L.ent[j] ?? draw1(j), G); batch = []; if (G) s.close(); state = 'run'; ending = false; acc = 0; last = now(); lastAck = now();
   if (G) witness.postMessage({ t: 'begin', seed, m: mac(key, [...seed, 77]) });
 }
+/** 구간 난수는 그 구간이 시작되는 순간에 뽑는다. 미리 만들어 두지 않으므로 메모리를 읽어도 미래를 알 수 없다 */
+function draw1(j) { const e = rand(); log.ent[j] = e; fresh.push(e); return e; }
 function flush() {
   if (!G) return;
-  const w = Int32Array.from([s.get(S.TICK), Math.round(now() * 8) | 0, stateHash(s), batch.length, ...batch]); batch = [];
+  const w = Int32Array.from([s.get(S.TICK), Math.round(now() * 8) | 0, stateHash(s), batch.length, ...batch, ...fresh]); batch = []; fresh = [];
   witness.postMessage({ t: 'b', w, m: mac(key, w) });
 }
 function finish() {
   if (state !== 'run' || ending) return; ending = true;
   if (G) { flush(); witness.postMessage({ t: 'seal' }); } else done({ ...seal(KEY, log, stateHash(s)), sum: summary(s) });
 }
-function done(record) { state = 'over'; guardCall(() => send({ t: 'over', sum: summary(s), record })); report(record); }
+function done(record) { state = 'over'; guardCall(() => send({ t: 'over', sum: summary(s), record })); last1 = record; }
 function report(r) { saves.push(r); send({ t: 'saves', ...tally() }); }
 function tally() {
   let best = 0, gold = 0; const ids = new Set(), bad = [];
   for (const r of saves) {
-    const v = G ? verify(recKey, r) : r.sum;
+    const v = G ? verify(recKey, r, __TEST__) : r.sum;
     if (v.bad) { bad.push(v.bad); continue; }
     if (G) { const id = r.seed.join() + ':' + r.ticks + ':' + r.hash; if (ids.has(id)) { bad.push('duplicate'); continue; } ids.add(id); }
     best = Math.max(best, v.score); gold += v.gold;
@@ -60,7 +62,7 @@ function tick() {
   const t = s.get(S.TICK);
   if (t % 6 === 0) flush();
   if (t % 3 === 0) send({ t: 'hud', ...summary(s) });
-  if (G && t % EPOCH === 0 && t / EPOCH >= REVEAL_LAG) { const k = t / EPOCH - REVEAL_LAG; send({ t: 'reveal', k, secret: secretOf(seed, k), ...epochs[k] }); epochs[k] = null; }
+  if (G && t % EPOCH === 0 && t / EPOCH >= REVEAL_LAG) { const k = t / EPOCH - REVEAL_LAG; send({ t: 'reveal', k, ents: log.ent.slice(k * EPOCH / CHUNK, (k + 1) * EPOCH / CHUNK), ...epochs[k] }); epochs[k] = null; }
   if (s.get(S.OVER)) { send({ t: 'hud', ...summary(s) }); finish(); }
 }
 function loop() {
@@ -83,13 +85,13 @@ function paint() {
     const score = G ? s.use(() => s.get(S.SCORE)) : s.get(S.SCORE), dead = G ? s.use(() => s.get(S.OVER)) : s.get(S.OVER);
     const message = state === 'void' ? { bad: true, title: '이 판은 무효입니다', sub: '변조 감지: ' + reason }
       : state === 'over' ? { title: dead ? '사망' : '종료', sub: `점수 ${score} · 화면을 누르거나 Enter 로 다시 시작` } : null;
-    const show = () => draw(g, s, { shot, message, ghostList: G ? ghosts(gSeed, s.get(S.TICK), s.get(S.X) / FP, s.get(S.Y) / FP) : [] });
+    const show = () => draw(g, s, { shot, message, ghostList: G ? ghosts(gSeed, s.get(S.TICK), s.get(S.X) / FP, s.get(S.Y) / FP) : [], dummyList: G ? dummies(gSeed, s.get(S.TICK)) : null });
     try { G ? s.use(show) : show(); } catch (e) { voidRun('render:' + e.message); }
   }
   raf(paint);
 }
 
-const FLAG = 1, PAUSE = 2, RESUME = 3, END = 4, START = 5;
+const FLAG = 1, PAUSE = 2, RESUME = 3, END = 4, START = 5, KEEP = 6;
 const FLAGS = { 1: 'main-hook', 2: 'synthetic-input' };
 function onMain(w, m) {
   if (G) {
@@ -105,6 +107,7 @@ function onMain(w, m) {
     case PAUSE: paused = true; break;
     case RESUME: paused = false; break;
     case END: guardCall(finish); break;
+    case KEEP: if (last1) report(last1); last1 = null; break; // 메인이 다시 검증하고 저장한 기록만 합산한다
     case START: if (state === 'ready' || state === 'over') begin(); break;
   }
 }

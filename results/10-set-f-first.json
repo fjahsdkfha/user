@@ -1,0 +1,263 @@
+[
+ {
+  "id": "f-wind",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + WindMouse(널리 쓰는 사람 흉내 매크로)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 9/12",
+   "err": null,
+   "ms": 40428
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 20/40",
+    "err": null,
+    "ms": 49264,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 20/40",
+   "err": null,
+   "ms": 49264,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "f-forge-sigma",
+  "tier": 3,
+  "cat": "값 변조",
+  "name": "키 추출 + 신경운동 모델로 만든 기록 위조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "위조 1800 (6번 만에), 인정 1800",
+   "err": null,
+   "ms": 2032
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "위조 1800 (6번 만에), 인정 1800",
+    "err": null,
+    "ms": 10552,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "위조 1800 (6번 만에), 인정 1800",
+   "err": null,
+   "ms": 10552,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "f-slow-all",
+  "tier": 3,
+  "cat": "이동",
+  "name": "브라우저와 소리 장치의 시계를 함께 느리게 x0.5",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x0.50",
+   "err": null,
+   "ms": 15774
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "속도 x0.50",
+    "err": null,
+    "ms": 24707,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "속도 x0.50",
+   "err": null,
+   "ms": 24707,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "f-trigger",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "사람 같은 조준 + 겨눠지면 자동 발사",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 9/13",
+   "err": null,
+   "ms": 41356
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 27/37",
+    "err": null,
+    "ms": 49210,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 27/37",
+   "err": null,
+   "ms": 49210,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "f-human-hand",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 진짜 사람 마우스 기록 재생",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 8/12",
+   "err": null,
+   "ms": 40568
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 8/22",
+    "err": null,
+    "ms": 40996,
+    "result": "차단"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 8/12",
+    "err": null,
+    "ms": 49633,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 8/12",
+   "err": null,
+   "ms": 49633,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "f-sigma",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 신경운동 모델(로그정규) 손동작",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/11",
+   "err": null,
+   "ms": 39956
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 10/16",
+    "err": null,
+    "ms": 40623,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/16",
+   "err": null,
+   "ms": 40623,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "f-pen",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 펜 위장 + 사람 반응속도로 누른 채 따라가기",
+  "control": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 10/11",
+   "err": null,
+   "ms": 37721
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "unranked": null,
+    "note": "명중 24/36",
+    "err": null,
+    "ms": 49171,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "unranked": null,
+   "note": "명중 24/36",
+   "err": null,
+   "ms": 49171,
+   "result": "뚫림"
+  }
+ }
+]

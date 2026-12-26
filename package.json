@@ -8,10 +8,12 @@
     "release": "node tools/build.mjs --release",
     "test": "node --test tests/unit.test.mjs",
     "serve": "node tools/serve.mjs",
+    "check": "node tools/check-records.mjs",
     "attack": "tools/attack-all.sh"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "javascript-obfuscator": "^5.12.2",
     "pngjs": "^7.0.0"
   }
 }

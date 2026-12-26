@@ -4,6 +4,7 @@ const hasOwn = Object.prototype.hasOwnProperty;
 const ownKeys = Reflect.ownKeys;
 const call = Function.prototype.call.bind(Function.prototype.call);
 
+/*! javascript-obfuscator:disable */
 /** 함수의 실제 소스. 워커는 이것으로 자기 코드 전체를 해시한다 (fetch 불필요 → file:// 과 CSP 환경에서도 동작) */
 export const sourceOf = (fn) => call(fnToString, fn);
 // 스택 구조 검사는 V8(크롬 계열) 전용이다. 사파리/파이어폭스에서는 건너뛴다.
@@ -54,6 +55,7 @@ export function firstHook(list) {
   for (const [get, name, arity, ctor] of list) { let f; try { f = get(); } catch { return name; } if (hooked(f, name, arity, ctor)) return name; }
   return null;
 }
+/*! javascript-obfuscator:enable */
 const getter = (o, p) => Object.getOwnPropertyDescriptor(o, p)?.get;
 export const commonNatives = () => [
   [() => Object.defineProperty, 'defineProperty', 3], [() => Object.getOwnPropertyDescriptor, 'getOwnPropertyDescriptor', 2], [() => Object.getPrototypeOf, 'getPrototypeOf', 1], [() => Reflect.ownKeys, 'ownKeys', 1], [() => Array.prototype.filter, 'filter', 1], [() => WeakMap.prototype.get, 'get', 1], [() => WeakMap.prototype.has, 'has', 1],
@@ -69,7 +71,8 @@ export const commonNatives = () => [
 export const mainNatives = () => [
   ...commonNatives(), [() => Element.prototype.attachShadow, 'attachShadow', 1],
   [() => HTMLCanvasElement.prototype.transferControlToOffscreen, 'transferControlToOffscreen', 0],
-  [() => Element.prototype.getBoundingClientRect, 'getBoundingClientRect', 0],
+  [() => Element.prototype.getBoundingClientRect, 'getBoundingClientRect', 0], [() => getter(PointerEvent.prototype, 'pointerType'), 'get pointerType', 0],
+  ...(self.MediaDevices ? [[() => MediaDevices.prototype.enumerateDevices, 'enumerateDevices', 0]] : []),
   ...(self.BaseAudioContext ? [[() => getter(BaseAudioContext.prototype, 'currentTime'), 'get currentTime', 0]] : []),
   [() => getter(MouseEvent.prototype, 'clientX'), 'get clientX', 0], [() => getter(KeyboardEvent.prototype, 'code'), 'get code', 0],
 ];

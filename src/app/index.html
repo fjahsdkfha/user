@@ -8,7 +8,7 @@ main{max-width:1280px;margin:0 auto;padding:12px}
 #hud{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;padding:2px 4px 10px;font-size:14px;color:#a9b6cf}
 #hud b{font-size:19px;font-variant-numeric:tabular-nums;margin-left:6px;color:#fff}#state{margin-left:auto}#hud[data-state=void] #state{color:#ff8080}
 #stage{min-height:160px}#help{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:#a9b6cf;font-size:14px;margin:10px 4px}
-#end{font:inherit;color:#fff;background:#2a3549;border:0;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}#end:focus-visible{outline:2px solid #5aa9ff}
+#end,#save{font:inherit;color:#fff;background:#2a3549;border:0;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}#end:focus-visible,#save:focus-visible{outline:2px solid #5aa9ff}
 #pads{display:none;justify-content:space-between;padding:14px 8px}.pad{width:min(38vw,170px);aspect-ratio:1;border-radius:50%;background:#1c2432;display:grid;place-items:center;touch-action:none}
 .pad i{width:42%;aspect-ratio:1;border-radius:50%;background:#4a5b7a;display:grid;place-items:center;font-style:normal;font-size:14px;color:#fff;pointer-events:none}#padAim i{background:#c43c3c}
 @media not all and (pointer:coarse){main{width:min(100%,max(480px,calc((100vh - 130px)*1.6667)))}}
@@ -18,5 +18,5 @@ main{max-width:1280px;margin:0 auto;padding:12px}
 <div id="hud"><span>체력<b id="hp">-</b></span><span>탄약<b id="ammo">-</b></span><span>골드<b id="gold">-</b></span><span>점수<b id="score">-</b></span><span>최고<b id="best">0</b></span><span>누적 골드<b id="bank">0</b></span><span id="state">준비 중</span></div>
 <div id="stage"></div>
 <div id="pads"><div class="pad" id="padMove"><i>이동</i></div><div class="pad" id="padAim"><i>사격</i></div></div>
-<div id="help"><button id="end">끝내고 저장</button><span class="pc">WASD 이동, 마우스 조준과 발사.</span><span>파랑 탄약, 노랑 골드, 초록 회복. 벽의 작은 빨간 불빛은 적이 아니라 조명입니다.</span></div>
+<div id="help"><button id="end">끝내고 저장</button><span class="pc">WASD 이동, 마우스 조준과 발사.</span><span>파랑 탄약, 노랑 골드, 초록 회복. X 표시는 허수아비, 벽의 작은 불빛은 조명입니다.</span></div>
 </main><script>/*APP*/</script></body></html>

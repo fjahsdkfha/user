@@ -8,13 +8,13 @@ import { verify } from '../guard/record.js';
 import { pack } from '../sim/core.js';
 import { W, H } from '../sim/map.js';
 (() => {
-  const G = __GUARD__, KEY = __KEY__, $ = (id) => document.getElementById(id);
+  const G = __GUARD__, KEY = __KEY__, SLOT = __TEST__ ? 'humanTest' : 'runs', $ = (id) => document.getElementById(id);
   const now = performance.now.bind(performance), on = EventTarget.prototype.addEventListener, later = setTimeout.bind(window);
   const typeOf = Object.getOwnPropertyDescriptor(Event.prototype, 'type').get;
   const real = (e) => { try { typeOf.call(e); return e.isTrusted === true; } catch { return false; } };
   const hud = $('hud'), label = (id, v) => { $(id).textContent = v; };
   const set = (o) => { for (const k in o) if (k !== 't') hud.dataset[k] = o[k]; render(); };
-  const render = () => { const d = hud.dataset; label('hp', d.hp ?? '-'); label('ammo', d.ammo ?? '-'); label('gold', d.gold ?? '-'); label('score', d.score ?? '-'); label('best', d.best ?? 0); label('bank', d.bank ?? 0); label('state', { ready: '화면을 누르면 시작', run: '진행 중', over: '종료. 누르면 다시 시작', void: '무효: ' + d.reason }[d.state] ?? '준비 중'); };
+  const render = () => { const d = hud.dataset; label('hp', d.hp ?? '-'); label('ammo', d.ammo ?? '-'); label('gold', d.gold ?? '-'); label('score', d.score ?? '-'); label('best', d.best ?? 0); label('bank', d.bank ?? 0); label('state', { ready: '화면을 누르면 시작', run: d.mode === 'practice' ? '연습 모드 (이 판은 기록 안 됨)' : '진행 중', over: (d.note ? d.note + '. ' : '종료. ') + '누르면 다시 시작', void: '무효: ' + d.reason }[d.state] ?? '준비 중'); };
   const dead = () => hud.dataset.state === 'void';
   let stop = () => {}; const voided = (reason) => { if (dead()) return; set({ state: 'void', reason }); stop(); };
   if (G) { const h = firstHook(mainNatives()); if (h) return voided('main-hook:' + h); }
@@ -27,15 +27,15 @@ import { W, H } from '../sim/map.js';
   const off = canvas.transferControlToOffscreen();
   const worker = new Worker(URL.createObjectURL(new Blob([__AUTH_SRC__], { type: 'text/javascript' }))), post = Worker.prototype.postMessage.bind(worker);
   const nonce = [...crypto.getRandomValues(new Int32Array(2))];
-  const load = () => { try { return JSON.parse(localStorage.getItem('runs')) || []; } catch { return []; } };
-  const store = (r) => { try { localStorage.setItem('runs', JSON.stringify([...load(), r].slice(-20))); } catch { /* 저장이 막힌 환경 */ } };
+  const load = () => { try { return JSON.parse(localStorage.getItem(SLOT)) || []; } catch { return []; } };
+  const store = (r) => { try { localStorage.setItem(SLOT, JSON.stringify([...load(), r].slice(__TEST__ ? -100 : -20))); } catch { /* 저장이 막힌 환경 */ } };
   const audit = new Auditor(), clock = new AudioClock(); let line = new DriftMeter();
-  let key = null, recKey = null, seq = 0, keys = {}, fire = 0, cx = 0, cy = 0, quiet = 0, touch = 0, direct = 0, stickMove = null, stickAim = null, audio = null;
+  let key = null, recKey = null, seq = 0, keys = {}, fire = 0, cx = 0, cy = 0, quiet = 0, touch = 0, direct = 0, stickMove = null, stickAim = null, audio = null, device = false, tapped = 0;
   const audited = () => { if (G && audit.bad) voided(audit.bad); return dead(); };
   stop = () => { try { say(1, 3); } catch {} canvas.style.filter = 'grayscale(1) brightness(.5)'; };
   const say = (type, payload) => { if (G && !key) return; const w = [type, ++seq, payload | 0, Math.round(now() * 8) | 0]; if (G) audit.sent(seq, type, payload | 0); post({ w, m: G ? mac(key, w) : 0 }); };
   const axis = (a, b, s) => (s ? Math.sign(Math.abs(s) > 0.38 ? s : 0) : (keys[a] ? 1 : 0) - (keys[b] ? 1 : 0));
-  const input = () => say(0, pack(axis('KeyD', 'KeyA', stickMove?.x), axis('KeyS', 'KeyW', stickMove?.y), cx, cy, fire, touch));
+  const input = () => { if (direct && fire && !stickAim) tapped++; say(0, pack(axis('KeyD', 'KeyA', stickMove?.x), axis('KeyS', 'KeyW', stickMove?.y), cx, cy, fire, touch)); };
   worker.onmessage = (e) => {
     const d = e.data; if (dead()) return;
     if (d.t === 'ready') {
@@ -46,8 +46,9 @@ import { W, H } from '../sim/map.js';
     else if (d.t === 'void') voided(d.reason);
     else if (d.t === 'over') {
       // 저장 전에 메인이 직접 전체를 다시 플레이해 보고, 화면에 표시된 최종 수치와 비교한다
-      if (G) { const v = verify(recKey, d.record); if (v.bad || ['tick', 'hp', 'score', 'gold', 'ammo'].some((k) => v[k] !== d.sum[k]) || +hud.dataset.score > v.score) return voided('audit-record'); }
-      set({ state: 'over' }); store(d.record);
+      if (__TEST__) { const v = verify(recKey, d.record, true), j = v.judge; if (!j) return voided(v.bad); store(d.record); set({ state: 'over', note: `${j.verdict ? '봇으로 오인: ' + j.verdict : j.soft ? '확인 불가: ' + j.soft : '사람으로 판정'} (움직임 ${j.shapePeak}/16, 반사신경 ${j.reflex}/6, 저장된 판 ${load().length})` }); return say(6, 0); }
+      if (G) { const v = verify(recKey, d.record); if (v.soft || (!v.bad && !ranked())) return set({ state: 'over', note: (v.soft || (tapped > 15 ? '펜이나 손가락으로 화면을 직접 찍어' : '소리 장치를 확인할 수 없어')) + ' 기록하지 않았습니다' }); if (v.bad || ['tick', 'hp', 'score', 'gold', 'ammo'].some((k) => v[k] !== d.sum[k]) || +hud.dataset.score > v.score) return voided('audit-record'); }
+      set({ state: 'over', note: '' }); store(d.record); say(6, 0);
     } else if (d.t === 'saves') set({ best: d.best, bank: d.gold, rejected: d.bad.length });
   };
   worker.onerror = () => voided('worker-error');
@@ -56,9 +57,14 @@ import { W, H } from '../sim/map.js';
   // ── 입력 ──
   const listenAudio = () => { // 무음 오디오를 틀어 사운드카드 시계를 읽는다. 장치가 없거나 막혀 있으면 조용히 건너뛴다
     if (!G || audio || !self.AudioContext) return;
-    try { audio = new AudioContext(); const g = audio.createGain(), o = audio.createOscillator(); g.gain.value = 0; o.connect(g).connect(audio.destination); o.start(); audio.resume().catch(() => {}); } catch { audio = null; }
+    try { audio = new AudioContext(); const g = audio.createGain(), o = audio.createOscillator(); g.gain.value = 0; o.connect(g).connect(audio.destination); o.start(); wake(); } catch { audio = null; }
+    // 소리 장치가 없으면 브라우저가 프로세스 시계로 흉내 내므로 시간 조작을 확인할 수 없다 → 연습 모드
+    const md = navigator.mediaDevices; if (!Intl.v8BreakIterator) device = true; else md?.enumerateDevices().then((l) => { device = l.some((d) => d.kind === 'audiooutput'); }, () => {}); // 사파리·파이어폭스는 출력 장치를 알려 주지 않는다
   };
-  const start = () => { const s = hud.dataset.state; if (s === 'ready' || s === 'over') { listenAudio(); hud.dataset.state = 'run'; quiet = 0; if (G) audit.begin(seq); say(5, 0); } };
+  const wake = () => { if (audio?.state === 'suspended') audio.resume().catch(() => {}); };
+  // 펜과 손가락은 커서가 원래 순간이동하므로 봇과 구별할 근거가 없다 → 약 1.5초 넘게 그렇게 쏘면 연습 모드. 화면 스틱은 괜찮다
+  const ranked = () => !G || (device && audio?.state === 'running' && tapped <= 15);
+  const start = () => { const s = hud.dataset.state; if (s === 'ready' || s === 'over') { listenAudio(); hud.dataset.state = 'run'; quiet = 0; tapped = 0; if (G) audit.begin(seq); say(5, 0); } };
   const listen = (t, type, f, o) => on.call(t, type, (e) => { if (!G || real(e)) f(e); }, o);
   const aim = (e) => { const r = canvas.getBoundingClientRect(); touch = direct; cx = Math.max(0, Math.min(W - 1, Math.round(((e.clientX - r.left) / r.width) * W))); cy = Math.max(0, Math.min(H - 1, Math.round(((e.clientY - r.top) / r.height) * H))); };
   const release = () => { keys = {}; fire = 0; stickMove = stickAim = null; };
@@ -67,7 +73,7 @@ import { W, H } from '../sim/map.js';
   listen(window, 'pointermove', pointer); listen(window, 'pointerdown', pointer);
   listen(window, 'mousemove', (e) => { aim(e); input(); });
   listen(window, 'mousedown', (e) => { if (e.button) return; aim(e); if (e.target.id === 'stage') { start(); fire = 1; input(); } });
-  listen(window, 'mouseup', () => { fire = 0; input(); });
+  listen(window, 'mouseup', () => { fire = 0; input(); wake(); }); listen(window, 'touchend', wake);
   listen(window, 'keydown', (e) => { if (e.code === 'Enter') return start(); if (e.code === 'KeyQ') return say(4, 0); if (!e.repeat) { keys[e.code] = 1; input(); } });
   listen(window, 'keyup', (e) => { keys[e.code] = 0; input(); });
   listen(window, 'blur', () => { release(); input(); });
@@ -89,9 +95,10 @@ import { W, H } from '../sim/map.js';
   stick('padMove', (x, y) => { stickMove = x === null ? null : { x, y }; input(); });
   stick('padAim', (x, y) => { const l = x === null ? 0 : Math.hypot(x, y); if (l > 0.25) { stickAim = { x: x / l, y: y / l }; fire = 1; aimStick(); } else { stickAim = null; fire = 0; input(); } });
   listen($('end'), 'click', () => say(4, 0));
+  if (__TEST__) { document.title = '안개 사격장 (사람 시험판)'; const s = document.createElement('button'); s.id = 'save'; s.textContent = '시험 기록 파일로 저장'; $('help').prepend(s); on.call(s, 'click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(load())], { type: 'application/json' })); a.download = 'human-test.json'; a.click(); }); }
 
   // ── 주기 점검 ──
-  const beat = () => { input();
+  let age = 0; const beat = () => { input(); if (hud.dataset.state === 'run' && ++age % 10 === 0) { const m = ranked() ? 'ranked' : 'practice'; if (hud.dataset.mode !== m) set({ mode: m }); }
     const tl = document.timeline?.currentTime; if (G && hud.dataset.state === 'run' && !document.hidden && typeof tl === 'number' && line.add(now(), tl)) voided('clock-timeline');
     if (audio && audio.state === 'running' && hud.dataset.state === 'run' && clock.add(now(), audio.currentTime * 1000)) voided('audio-clock'); later(beat, 100); }; beat();
   if (G) { const chk = () => {

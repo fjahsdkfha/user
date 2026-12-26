@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PlainStore, S, stateHash, summary } from '../src/sim/core.js';
-import { Sim, EPOCH, secretOf, newHand, applyMsg } from '../src/sim/epoch.js';
+import { Sim, EPOCH, CHUNK, newHand, applyMsg } from '../src/sim/epoch.js';
 import { SealedStore } from '../src/guard/store.js';
 import { seal, verify } from '../src/guard/record.js';
 import { Auditor } from '../src/guard/audit.js';
 import { DriftMeter, TimerProbe } from '../src/guard/clock.js';
-import { play, human, aimbot, lcg } from './players.mjs';
-const KEY = [1, 2], M = [11, 22], sec = (k) => secretOf(M, k);
+import { play, human, masher, aimbot, lcg } from './players.mjs';
+const KEY = [1, 2], sec = (j) => Math.imul(j + 77, 0x9e3779b1) ^ 0x2545f491;
 
 test('봉인 저장소와 일반 저장소의 시뮬레이션 결과가 같다', () => {
   const a = new Sim(new PlainStore(), sec), b = new Sim(new SealedStore(99, assert.fail), sec), p = human(lcg(3), {});
@@ -16,8 +16,8 @@ test('봉인 저장소와 일반 저장소의 시뮬레이션 결과가 같다',
 });
 test('메모리 직접 수정은 다음 읽기에서 걸린다', () => { let r = null; const s = new SealedStore(7, (w) => (r = w)); s.set(S.HP, 100); s._a[S.HP] ^= 4; s.get(S.HP); assert.equal(r, 'memory-tamper'); });
 test('기록: 정상은 통과, 점수/입력/시드/서명 변조는 거부', () => {
-  const o = play(5, (r) => human(r, {}), 2400), r = seal(KEY, o.log, stateHash(o.s)); assert.equal(verify(KEY, r).score, o.s.get(S.SCORE));
-  for (const f of [(x) => (x.rle[0] ^= 16), (x) => (x.seed[0] ^= 1), (x) => (x.hash ^= 1), (x) => (x.sig[0] ^= 1), (x) => (x.rle[1] = -5), (x) => (x.seed = 3)]) { const x = structuredClone(r); f(x); assert.ok(verify(KEY, x).bad); }
+  const o = play(5, masher, 2400), r = seal(KEY, o.log, stateHash(o.s)); assert.equal(verify(KEY, r).score, o.s.get(S.SCORE));
+  for (const f of [(x) => (x.rle[0] ^= 16), (x) => (x.ent[3] ^= 1), (x) => x.slow.push(1), (x) => (x.hash ^= 1), (x) => (x.sig[0] ^= 1), (x) => (x.rle[1] = -5), (x) => (x.seed = 3)]) { const x = structuredClone(r); f(x); assert.ok(verify(KEY, x).bad); }
   const bot = play(6, (q) => aimbot(q, {}), 5400); assert.ok(verify(KEY, seal(KEY, bot.log, stateHash(bot.s))).bad, '키를 알아도 완벽한 봇 기록은 거부');
 });
 function audited(cheat) {
@@ -27,7 +27,7 @@ function audited(cheat) {
     if (t % EPOCH === 0) eps.push({ inputs: [], seqs: [] });
     const e = eps.at(-1), x = cheat === 'aim' && t > 200 ? h.w ^ (9 << 5) : h.w; e.inputs.push(x); e.seqs.push(seq); sim.step(x);
     if (cheat === 'hp' && t === 200) sim.s.set(S.HP, 9999); const n = t + 1;
-    if (n % 3 === 0) a.hud(summary(sim.s)); if (n % EPOCH === 0 && n / EPOCH >= 2 && cheat !== 'silent') a.reveal({ k: n / EPOCH - 2, secret: sec(n / EPOCH - 2), ...eps[n / EPOCH - 2] });
+    if (n % 3 === 0) a.hud(summary(sim.s)); if (n % EPOCH === 0 && n / EPOCH >= 2 && cheat !== 'silent') a.reveal({ k: n / EPOCH - 2, ents: Array.from({ length: EPOCH / CHUNK }, (_, i) => sec((n / EPOCH - 2) * EPOCH / CHUNK + i)), ...eps[n / EPOCH - 2] });
   }
   return a.bad;
 }

@@ -1,5 +1,7 @@
 import { S, E0, EN, ES, ENEMY_R, SIGHT, enemyVisible, los, sinA, cosA, aimOf, curX, curY, isTouch } from '../sim/core.js';
 import { Motion } from './motion.js';
+import { Reflex } from './reflex.js';
+import { MoveJudge, Sparse } from './moves.js';
 import { FP, open, COLS, TILE } from '../sim/map.js';
 const TAU = 4096;
 const wrap = (d) => ((d + 6144) & 4095) - 2048;
@@ -17,21 +19,28 @@ export function ghosts(seed, tick, px, py) {
   }
   return out;
 }
+/** 허수아비: 적과 똑같은 색·모양이지만 X 표시가 있고 움직이지 않는다. 총알은 통과한다. 색만 보고 쏘는 봇은 여기에 탄을 낭비한다. */
+export function dummies(seed, tick) {
+  const out = [], ep = (tick / 480) | 0;
+  for (let j = 0; j < 7; j++) { let h = Math.imul(seed ^ Math.imul(ep + 5, 0x85ebca6b) ^ Math.imul(j + 31, 0x9e3779b1), 0x27d4eb2f); h ^= h >>> 15; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 13; const t = open[(h >>> 0) % open.length]; out.push([((t % COLS) + 0.5) * TILE, (((t / COLS) | 0) + 0.5) * TILE, 1 + (h >>> 29) % 3]); }
+  return out;
+}
 /** 조준점에서 (dx,dy) 까지의 수직 거리(px). 뒤쪽이면 Infinity */
 const perp = (aim, dx, dy) => { const c = cosA(aim) / 16384, s = sinA(aim) / 16384; return dx * c + dy * s > 0 ? Math.abs(dx * s - dy * c) : Infinity; };
 
 export class Behavior {
   constructor(seed) {
     this._seed = seed; this._aims = new Int32Array(16); this._n = 0; this._prevFire = 0; this._inside = -99; this._lastOut = 0; this._lastMiss = -999; this._pos = []; this._hop = -99;
-    this._seen = new Int32Array(EN).fill(-1); this._lost = new Int32Array(EN).fill(-999); this._pend = new Int32Array(EN);
-    this.motion = new Motion(); this._errs = []; this._lock = 0; this._lockBear = 0; this._lastBear = -1;
-    this.c = { shots: 0, onTarget: 0, snap: 0, react: 0, fastReact: 0, trig: 0, trigAll: 0, lock: 0, blind: 0, hop: 0, hopAny: 0 };
+    this._seen = new Int32Array(EN).fill(-1); this._lost = new Int32Array(EN).fill(-999); this._pend = new Int32Array(EN); this._far = new Int32Array(EN).fill(-1);
+    this.motion = new Motion(); this.reflex = new Reflex(); this.moves = new MoveJudge(); this.sparse = new Sparse(); this._errs = []; this._lock = 0; this._lockBear = 0; this._lastBear = -1;
+    this.c = { shots: 0, onTarget: 0, snap: 0, react: 0, fastReact: 0, trig: 0, trigAll: 0, lock: 0, blind: 0, hop: 0, hopAny: 0, reach: 0, fastReach: 0 };
   }
   /** step() 직전 상태와 이번 입력을 관찰한다. */
-  observe(s, input) {
-    const c = this.c, n = this._n++, aim = aimOf(s, input), fire = (input >> 4) & 1;
+  observe(s, input, ent) {
+    this.reflex.observe(s, input, ent);
+    const c = this.c, n = this._n++, aim = aimOf(s, input), fire = (input >> 4) & 1, rx = curX(input), ry = curY(input);
     if (!isTouch(input)) {
-      this.motion.push(curX(input), curY(input));
+      this.motion.push(curX(input), curY(input)); this.moves.push(curX(input), curY(input)); this.sparse.push(curX(input), curY(input));
       // 멈춰 있던 커서가 2틱(33ms) 안에 60px 넘게 이동했는가. 손은 이만큼 빨리 가속하지 못한다
       const P = this._pos, k = (i) => P[(n - i + 800) % 8] || [curX(input), curY(input)], d = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1]);
       P[n % 8] = [curX(input), curY(input)];
@@ -44,7 +53,10 @@ export class Behavior {
       const b = E0 + e * ES, vis = enemyVisible(s, e);
       if (!vis) { if (this._seen[e] >= 0) { this._seen[e] = -1; this._lost[e] = n; } this._pend[e] = 0; continue; }
       const dx = s.get(b) / FP - px, dy = s.get(b + 1) / FP - py, p = perp(aim, dx, dy);
-      if (this._seen[e] < 0) { this._seen[e] = n; if (n - this._lost[e] > 30 && Math.abs(wrap(ang(dx, dy) - aim)) > 90) this._pend[e] = 1; }
+      const far = Math.hypot(px + dx - rx, py + dy - ry);
+      if (this._seen[e] < 0) { this._far[e] = far > 60 ? n : -1; if (n - this._lost[e] > 30 && Math.abs(wrap(ang(dx, dy) - aim)) > 90) this._pend[e] = 1; this._seen[e] = n; }
+      // 60px 넘게 떨어진 곳에 새로 나타난 적 위로 0.12초 안에 커서가 가는가. 눈으로 보고는 불가능하다 (펜·터치도 똑같이 검사)
+      if (this._far[e] >= 0 && far < 22) { c.reach++; if (n - this._far[e] <= 7) c.fastReach++; this._far[e] = -1; }
       if (this._pend[e] && p < ENEMY_R) { const dt = n - this._seen[e]; this._pend[e] = 0; if (dt <= 60) { c.react++; if (dt <= 6) c.fastReact++; } }
       if (p < bestP) { bestP = p; bestE = e; bx = dx; by = dy; }
     }
@@ -68,19 +80,23 @@ export class Behavior {
         // 한 곳을 연타하다 우연히 미끼와 겹치는 경우를 빼려고, 조준을 새로 옮긴 사격만 센다
         const fresh = Math.abs(wrap(aim - this._lastMiss)) > 24; this._lastMiss = aim;
         let blind = ghosts(this._seed, s.get(S.TICK), px, py).some(([x, y]) => perp(aim, x - px, y - py) < 3);
-        for (let e = 0; e < EN && !blind; e++) if (this._seen[e] < 0 && n - this._lost[e] > 60 && s.get(E0 + e * ES + 2) > 0) blind = perp(aim, s.get(E0 + e * ES) / FP - px, s.get(E0 + e * ES + 1) / FP - py) < 3;
+        for (let e = 0; e < EN && !blind; e++) if (this._seen[e] < 0 && n - this._lost[e] > 60 && s.get(E0 + e * ES + 2) > 0 && s.get(E0 + e * ES)) blind = perp(aim, s.get(E0 + e * ES) / FP - px, s.get(E0 + e * ES + 1) / FP - py) < 3;
         if (blind && fresh) c.blind++;
       }
     }
     this._prevFire = fire; this._aims[n & 15] = aim;
   }
+  /** 봇이라고 단정할 수는 없지만 사람인지 확인할 수 없는 경우. 무효로 하지 않고 기록만 하지 않는다 */
+  soft() { return this.sparse.unsure ? '커서 신호가 너무 드물어(원격 접속 등)' : this.moves.unproven ? '손동작으로 사람인지 확인하지 못해' : null; }
   verdict() {
-    const c = this.c;
-    // 임계값 근거: 사람 모델 2400판의 99.9% 분위수 바로 위 (snap 1, trig 5, lock 2)
-    if (c.snap >= 3 && c.snap >= 0.15 * c.onTarget) return 'aim-snap';
-    if (c.fastReact >= 6 && c.fastReact >= 0.4 * c.react) return 'aim-reaction';
-    if (c.trig >= 7 && c.trig >= 0.4 * c.trigAll) return 'triggerbot';
+    const c = this.c; if (this.reflex.bot) return 'reflex';
+    // 임계값 근거: 합성 사람 880판에서 0~2건 (tests/fp.mjs)
+    if (c.snap >= 4 && c.snap >= 0.2 * c.onTarget) return 'aim-snap';
+    if (c.fastReact >= 6 && c.fastReact >= 0.4 * c.react && c.onTarget >= 5) return 'aim-reaction'; // 한 발도 못 맞힌 사람이 우연히 걸린 적이 있어(실제 기록 1판) 명중을 요구한다
+    if (c.fastReach >= 4 && c.fastReach >= 0.3 * c.reach) return 'aim-reach';
+    if (c.trig >= 7 && c.trig >= 0.7 * c.trigAll) return 'triggerbot';
     if (this.motion.bot) return 'motion';
+    if (this.moves.bot) return 'move-shape';
     // 실제 사람 10명: 멈춤→순간이동→즉시 발사는 전체 사격의 약 2% 이하
     if (c.hop >= 4 && c.hop >= 0.2 * c.onTarget) return 'aim-hop';
     if (c.lock >= 3) return 'aim-lock';
