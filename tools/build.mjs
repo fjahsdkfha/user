@@ -1,7 +1,7 @@
 // 세 가지 빌드: baseline(무방비) / bare(워커 구조만, 탐지 끔) / guarded(전체 방어)
 import { build } from 'esbuild';
 import { randomBytes } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { hashText } from '../src/guard/mac.js';
@@ -26,4 +26,8 @@ export async function buildAll(out = path.join(root, 'dist')) {
     writeFileSync(path.join(out, name + '.meta.json'), JSON.stringify({ key, authHash }));
   }
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) { await buildAll(); console.log('dist/ 빌드 완료: baseline.html, bare.html, guarded.html'); }
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await buildAll();
+  // 더블클릭으로 바로 실행하는 단일 파일을 저장소 맨 위에 둔다
+  if (process.argv.includes('--release')) for (const [a, b] of [['guarded', 'play.html'], ['baseline', 'play-unprotected.html']]) copyFileSync(path.join(root, 'dist', a + '.html'), path.join(root, b));
+  console.log('dist/ 빌드 완료: baseline.html, bare.html, guarded.html'); }

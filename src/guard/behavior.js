@@ -81,7 +81,7 @@ export class Behavior {
     if (c.fastReact >= 6 && c.fastReact >= 0.4 * c.react) return 'aim-reaction';
     if (c.trig >= 7 && c.trig >= 0.4 * c.trigAll) return 'triggerbot';
     if (this.motion.bot) return 'motion';
-    // 실제 사람 10명: 멈춤→순간이동→즉시 발사는 전체 사격의 2% 이하
+    // 실제 사람 10명: 멈춤→순간이동→즉시 발사는 전체 사격의 약 2% 이하
     if (c.hop >= 4 && c.hop >= 0.2 * c.onTarget) return 'aim-hop';
     if (c.lock >= 3) return 'aim-lock';
     if (c.blind >= 10 && c.blind >= 0.5 * c.shots) return 'decoy-ghost';

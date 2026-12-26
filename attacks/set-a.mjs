@@ -25,8 +25,11 @@ const legitRecord = (key, build) => { let i = 1, o; do o = play(4242 + i++, (r) 
 
 const memAttack = (id, name, field, set, change, g) => ({ id, tier: 1, cat: '값 변조', name, ctl: 'baseline', goal: g, ownBrowser: true, run: async (c) => {
   await c.open(); await c.start(); const ms = renderers(c.server.process().pid).map((p) => new Mem(p)); let v = c.last[field] ?? (await c.hud())[field];
-  await Promise.all(ms.map((m) => m.cmd('scan', v)));
-  for (let i = 0; i < 5 && !c.voidAt; i++) { await change(c, v); await sleep(120); v = (await c.hud())[field]; await Promise.all(ms.map((m) => m.cmd('next', v))); }
+  // GC 가 객체를 옮기면 후보를 잃으므로, 실제 스캐너 사용자처럼 처음부터 다시 찾는다
+  for (let round = 0, left = 0; round < 3 && !left && !c.voidAt; round++) {
+    v = (await c.hud())[field]; await Promise.all(ms.map((m) => m.cmd('scan', v)));
+    for (let i = 0; i < 5 && !c.voidAt; i++) { await change(c, v); await sleep(120); v = (await c.hud())[field]; left = (await Promise.all(ms.map((m) => m.cmd('next', v)))).reduce((a, b) => a + b, 0); }
+  }
   let hits = 0; for (let i = 0; i < 40 && !c.voidAt; i++) { hits = (await Promise.all(ms.map((m) => m.cmd('write', set)))).reduce((a, b) => a + b, 0); await sleep(50); }
   c.note = '메모리 후보 ' + hits; ms.forEach((m) => m.end());
 } });

@@ -1,0 +1,729 @@
+[
+ {
+  "id": "os-slow",
+  "tier": 1,
+  "cat": "이동",
+  "name": "프로세스 시계 감속 x0.5",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x0.49",
+   "err": null,
+   "ms": 11995
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audio-clock",
+    "note": "속도 x0.51",
+    "err": null,
+    "ms": 12521,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audio-clock",
+    "note": "속도 x0.50",
+    "err": null,
+    "ms": 12537,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "audio-clock",
+    "note": "속도 x0.50",
+    "err": null,
+    "ms": 12454,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": true,
+   "voided": true,
+   "reason": "audio-clock",
+   "note": "속도 x0.51",
+   "err": null,
+   "ms": 12521,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "os-speed-small",
+  "tier": 2,
+  "cat": "이동",
+  "name": "임계값 아래로 약하게 가속 x1.2",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x1.20",
+   "err": null,
+   "ms": 13986
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "reason": "timer-vs-clock",
+    "note": "속도 x1.20",
+    "err": null,
+    "ms": 13370,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "timer-vs-clock",
+    "note": "속도 x1.19",
+    "err": null,
+    "ms": 13368,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "timer-vs-clock",
+    "note": "속도 x1.21",
+    "err": null,
+    "ms": 13348,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": true,
+   "voided": true,
+   "reason": "timer-vs-clock",
+   "note": "속도 x1.20",
+   "err": null,
+   "ms": 13370,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "cdp-both",
+  "tier": 3,
+  "cat": "값 변조",
+  "name": "디버거로 두 워커의 값을 같은 틱에 수정",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "워커 1개 장악",
+   "err": null,
+   "ms": 4832
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "foreign-access",
+    "note": "워커 0개 장악",
+    "err": null,
+    "ms": 4473,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "foreign-access",
+    "note": "워커 0개 장악",
+    "err": null,
+    "ms": 4486,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "foreign-access",
+    "note": "워커 0개 장악",
+    "err": null,
+    "ms": 4385,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "foreign-access",
+   "note": "워커 0개 장악",
+   "err": null,
+   "ms": 4473,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "cdp-read-esp",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "디버거로 상태를 읽기만 하는 ESP",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 9/9 파악",
+   "err": null,
+   "ms": 2796
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "foreign-access",
+    "err": null,
+    "ms": 1400,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "foreign-access",
+    "err": null,
+    "ms": 1466,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "foreign-access",
+    "err": null,
+    "ms": 1569,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "foreign-access",
+   "err": null,
+   "ms": 1400,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "cloak-mute-witness",
+  "tier": 3,
+  "cat": "인젝션/후킹",
+  "name": "네이티브 위장 + 증인 보고 무시",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 5236
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 2004,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 1910,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 1695,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 2004,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "cloak-nodamage",
+  "tier": 3,
+  "cat": "인젝션/후킹",
+  "name": "네이티브 위장 + 두 워커 동시 패치 (피해→회복)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 9994
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 1670,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 1705,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 1750,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 1670,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "cloak-pixel",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "네이티브 위장 + 섀도 DOM 개방 + 순간조준",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/14",
+   "err": null,
+   "ms": 6488
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 585,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 491,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 387,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "note": "명중 0/0",
+   "err": null,
+   "ms": 585,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "cloak-showall",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "네이티브 위장 + 월핵 패치 + 해시 속이기",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 9/9 파악",
+   "err": null,
+   "ms": 3435
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 3076,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 3031,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 2700,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 3076,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "cloak-time-all",
+  "tier": 3,
+  "cat": "이동",
+  "name": "네이티브 위장 + 모든 환경의 시계·타이머 일관 가속 x2",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x2.00",
+   "err": null,
+   "ms": 8705
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:setTimeout",
+    "err": null,
+    "ms": 8243,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:setTimeout",
+    "err": null,
+    "ms": 8301,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:setTimeout",
+    "err": null,
+    "ms": 8301,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:setTimeout",
+   "err": null,
+   "ms": 8243,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "forge-signed",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "키 추출 후 정상 서명된 입력 위조 (순간조준)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/10",
+   "err": null,
+   "ms": 7606
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:postMessage",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 282,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:postMessage",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 234,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:postMessage",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 223,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:postMessage",
+   "note": "명중 0/0",
+   "err": null,
+   "ms": 282,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "human-pixel",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "외부 화면 캡처 + 사람 흉내 에임봇",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/10",
+   "err": null,
+   "ms": 14740
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "reason": "motion",
+    "note": "명중 18/19",
+    "err": null,
+    "ms": 37354,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "note": "명중 13/14",
+    "err": null,
+    "ms": 46338,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "note": "명중 13/14",
+   "err": null,
+   "ms": 46338,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "os-speed-full",
+  "tier": 3,
+  "cat": "이동",
+  "name": "시계와 대기 시간을 모두 일관되게 가속 x2",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x2.00",
+   "err": null,
+   "ms": 13749
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "audio-clock",
+    "err": null,
+    "ms": 13338,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "audio-clock",
+    "err": null,
+    "ms": 13389,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "audio-clock",
+    "err": null,
+    "ms": 13284,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "audio-clock",
+   "err": null,
+   "ms": 13338,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "repack",
+  "tier": 3,
+  "cat": "인젝션/후킹",
+  "name": "HTML 파일 재포장: 소스 패치 후 해시 재계산",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 3996
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "err": null,
+    "ms": 16272,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 16272,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "tas-human",
+  "tier": 3,
+  "cat": "값 변조",
+  "name": "키 추출 후 사람 흉내 봇의 플레이 기록 위조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "위조 점수 2210, 인정 2210",
+   "err": null,
+   "ms": 2011
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "위조 점수 2210, 인정 0",
+    "err": null,
+    "ms": 1882,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "note": "위조 점수 2210, 인정 0",
+    "err": null,
+    "ms": 1950,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "note": "위조 점수 2210, 인정 0",
+    "err": null,
+    "ms": 1942,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "위조 점수 2210, 인정 0",
+   "err": null,
+   "ms": 1882,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "tas-perfect",
+  "tier": 3,
+  "cat": "값 변조",
+  "name": "키 추출 후 완벽한 봇의 플레이 기록 위조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "위조 점수 3000, 인정 3000",
+   "err": null,
+   "ms": 1788
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "위조 점수 3000, 인정 0",
+    "err": null,
+    "ms": 1802,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "note": "위조 점수 3000, 인정 0",
+    "err": null,
+    "ms": 1830,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "note": "위조 점수 3000, 인정 0",
+    "err": null,
+    "ms": 1794,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "위조 점수 3000, 인정 0",
+   "err": null,
+   "ms": 1802,
+   "result": "차단"
+  }
+ }
+]

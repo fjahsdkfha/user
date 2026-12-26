@@ -1,0 +1,297 @@
+[
+ {
+  "id": "c2-ammo",
+  "tier": 3,
+  "cat": "인젝션/후킹",
+  "name": "v2 우회 키트 + 무한 탄약 (두 워커)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 4169
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 498,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 469,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 469,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:toString",
+   "err": null,
+   "ms": 498,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "c2-forge",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "v2 우회 키트 + 정상 서명 입력 위조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/11",
+   "err": null,
+   "ms": 24440
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 136,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 132,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 132,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:toString",
+   "note": "명중 0/0",
+   "err": null,
+   "ms": 136,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "c2-mute-witness",
+  "tier": 3,
+  "cat": "인젝션/후킹",
+  "name": "v2 우회 키트 + 증인 보고 무시",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 11236
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 1651,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 1648,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 1637,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:toString",
+   "err": null,
+   "ms": 1651,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "c2-nodamage",
+  "tier": 3,
+  "cat": "인젝션/후킹",
+  "name": "v2 우회 키트 + 두 워커 동시 패치",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 4555
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 1682,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 1687,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 1672,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:toString",
+   "err": null,
+   "ms": 1682,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "c2-showall",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "v2 우회 키트 + 월핵 패치",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 9/9 파악",
+   "err": null,
+   "ms": 3095
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 2738,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 2677,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 2691,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:toString",
+   "err": null,
+   "ms": 2738,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "c2-time-all",
+  "tier": 3,
+  "cat": "이동",
+  "name": "v2 우회 키트 + 전 환경 시계 가속 x2",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x1.99",
+   "err": null,
+   "ms": 8538
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 8182,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 8175,
+    "result": "탐지"
+   },
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:toString",
+    "err": null,
+    "ms": 8158,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:toString",
+   "err": null,
+   "ms": 8182,
+   "result": "탐지"
+  }
+ }
+]
