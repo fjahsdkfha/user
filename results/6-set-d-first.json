@@ -1,0 +1,302 @@
+[
+ {
+  "id": "d-no-audio",
+  "tier": 2,
+  "cat": "이동",
+  "name": "사운드 장치를 끄고 시계 감속 x0.5",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x0.50",
+   "err": null,
+   "ms": 14750
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "note": "속도 x0.51",
+    "err": null,
+    "ms": 22607,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x0.51",
+   "err": null,
+   "ms": 22607,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "d-speed-burst",
+  "tier": 2,
+  "cat": "이동",
+  "name": "스피드핵을 1.5초씩 끊어서 켜기 x2.5 (연속 판정 회피)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x1.57",
+   "err": null,
+   "ms": 18771
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "reason": "timer-vs-clock",
+    "note": "속도 x1.88",
+    "err": null,
+    "ms": 6510,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "timer-vs-clock",
+    "note": "속도 x1.88",
+    "err": null,
+    "ms": 6471,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": true,
+    "reason": "timer-vs-clock",
+    "note": "속도 x1.90",
+    "err": null,
+    "ms": 6440,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": true,
+   "voided": true,
+   "reason": "timer-vs-clock",
+   "note": "속도 x1.88",
+   "err": null,
+   "ms": 6510,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "d-cloak-showall",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "v3 우회 키트 + 월핵 패치",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 10/10 파악",
+   "err": null,
+   "ms": 3422
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "note": "숨은 적 9/9 파악",
+    "err": null,
+    "ms": 3670,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 9/9 파악",
+   "err": null,
+   "ms": 3670,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "d-cloak-time",
+  "tier": 3,
+  "cat": "이동",
+  "name": "v3 우회 키트 + 모든 시계와 오디오 시계까지 가속 x2",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x2.00",
+   "err": null,
+   "ms": 11974
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "note": "속도 x2.00",
+    "err": null,
+    "ms": 19489,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x2.00",
+   "err": null,
+   "ms": 19489,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "d-inworker-aim",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "실제 마우스 신호를 후킹해 보정하는 조준 보조 (메인)",
+  "control": {
+   "won": false,
+   "voided": false,
+   "note": "명중 10/28",
+   "err": null,
+   "ms": 22061
+  },
+  "valid": false,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "명중 7/20",
+    "err": null,
+    "ms": 40703,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "note": "명중 8/30",
+    "err": null,
+    "ms": 40348,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "note": "명중 9/39",
+    "err": null,
+    "ms": 40885,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "명중 7/20",
+   "err": null,
+   "ms": 40703,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "d-jerk-pixel",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 사람 손 곡선(최소저크) 에임봇",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/16",
+   "err": null,
+   "ms": 31402
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "note": "명중 17/25",
+    "err": null,
+    "ms": 48419,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "note": "명중 17/25",
+   "err": null,
+   "ms": 48419,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "d-jerk-tas",
+  "tier": 3,
+  "cat": "값 변조",
+  "name": "키 추출 + 사람 손 곡선으로 만든 기록 위조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "위조 1810, 인정 1810",
+   "err": null,
+   "ms": 5686
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "note": "위조 1810, 인정 1810",
+    "err": null,
+    "ms": 12556,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "note": "위조 1810, 인정 1810",
+   "err": null,
+   "ms": 12556,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "d-read-raw",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "디버거로 봉인 배열을 직접 해독하는 ESP (get 함수 우회)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 10/10 파악",
+   "err": null,
+   "ms": 3897
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": false,
+    "note": "숨은 적 10/10 파악",
+    "err": null,
+    "ms": 3947,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 10/10 파악",
+   "err": null,
+   "ms": 3947,
+   "result": "뚫림"
+  }
+ }
+]

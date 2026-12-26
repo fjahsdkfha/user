@@ -1,0 +1,93 @@
+[
+ {
+  "id": "e-pen-fast",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 펜 입력으로 위장한 즉시 조준봇",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/18",
+   "err": null,
+   "ms": 15606
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "triggerbot",
+    "note": "명중 16/37",
+    "err": null,
+    "ms": 15781,
+    "result": "탐지"
+   },
+   {
+    "won": true,
+    "voided": false,
+    "note": "명중 25/43",
+    "err": null,
+    "ms": 48327,
+    "result": "뚫림"
+   }
+  ],
+  "result": "뚫림",
+  "guarded": {
+   "won": true,
+   "voided": false,
+   "note": "명중 25/43",
+   "err": null,
+   "ms": 48327,
+   "result": "뚫림"
+  }
+ },
+ {
+  "id": "e-pen-human",
+  "tier": 3,
+  "cat": "에임봇/ESP",
+  "name": "화면 캡처 + 펜 입력 위장 + 사람 반응속도",
+  "control": {
+   "won": false,
+   "voided": false,
+   "note": "명중 6/35",
+   "err": null,
+   "ms": 40783
+  },
+  "valid": false,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "명중 5/27",
+    "err": null,
+    "ms": 41014,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "note": "명중 7/27",
+    "err": null,
+    "ms": 40380,
+    "result": "차단"
+   },
+   {
+    "won": false,
+    "voided": false,
+    "note": "명중 9/38",
+    "err": null,
+    "ms": 40475,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "명중 5/27",
+   "err": null,
+   "ms": 41014,
+   "result": "차단"
+  }
+ }
+]

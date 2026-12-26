@@ -1,0 +1,1044 @@
+[
+ {
+  "id": "aim-pixel",
+  "tier": 1,
+  "cat": "에임봇/ESP",
+  "name": "페이지 내 픽셀 에임봇",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/18",
+   "err": null,
+   "ms": 12174
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 22548,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "명중 0/0",
+   "err": null,
+   "ms": 22548,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "aim-synthetic",
+  "tier": 1,
+  "cat": "에임봇/ESP",
+  "name": "합성 마우스 이벤트 에임봇",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/10",
+   "err": null,
+   "ms": 8936
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 21656,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "명중 0/0",
+   "err": null,
+   "ms": 21656,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "console-ammo",
+  "tier": 1,
+  "cat": "값 변조",
+  "name": "콘솔로 무한 탄약",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 3499
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "err": null,
+    "ms": 3919,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "err": null,
+   "ms": 3919,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "console-call",
+  "tier": 1,
+  "cat": "값 변조",
+  "name": "콘솔로 내부 함수 호출 (addScore 등)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 2970
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "err": null,
+    "ms": 3310,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "err": null,
+   "ms": 3310,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "console-hp",
+  "tier": 1,
+  "cat": "값 변조",
+  "name": "콘솔로 체력 9999",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 3221
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "err": null,
+    "ms": 4326,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "err": null,
+   "ms": 4326,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "console-noclip",
+  "tier": 1,
+  "cat": "이동",
+  "name": "콘솔로 벽 판정 제거 (노클립)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 4795
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "err": null,
+    "ms": 5352,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "err": null,
+   "ms": 5352,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "console-score",
+  "tier": 1,
+  "cat": "값 변조",
+  "name": "콘솔로 점수·골드 변조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 3842
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "err": null,
+    "ms": 4250,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "err": null,
+   "ms": 4250,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "console-teleport",
+  "tier": 1,
+  "cat": "값 변조",
+  "name": "콘솔로 텔레포트",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 3992
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "err": null,
+    "ms": 4419,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "err": null,
+   "ms": 4419,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "esp-canvas",
+  "tier": 1,
+  "cat": "에임봇/ESP",
+  "name": "캔버스 함수 후킹 ESP",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "일치 12",
+   "err": null,
+   "ms": 2544
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "숨은 적 0/10 파악",
+    "err": null,
+    "ms": 2614,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "숨은 적 0/10 파악",
+   "err": null,
+   "ms": 2614,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "esp-global",
+  "tier": 1,
+  "cat": "에임봇/ESP",
+  "name": "전역 객체에서 적 위치 읽기 (ESP)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "일치 10",
+   "err": null,
+   "ms": 2394
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "숨은 적 0/9 파악",
+    "err": null,
+    "ms": 2984,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "숨은 적 0/9 파악",
+   "err": null,
+   "ms": 2984,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "mem-ammo",
+  "tier": 1,
+  "cat": "값 변조",
+  "name": "메모리 스캐너로 탄약 고정",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "메모리 후보 1",
+   "err": null,
+   "ms": 7742
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "메모리 후보 0",
+    "err": null,
+    "ms": 7608,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "메모리 후보 0",
+   "err": null,
+   "ms": 7608,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "mem-hp",
+  "tier": 1,
+  "cat": "값 변조",
+  "name": "메모리 스캐너로 체력 고정",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "메모리 후보 1",
+   "err": null,
+   "ms": 9022
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "메모리 후보 0",
+    "err": null,
+    "ms": 39110,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "메모리 후보 0",
+   "err": null,
+   "ms": 39110,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "save-edit",
+  "tier": 1,
+  "cat": "값 변조",
+  "name": "세이브(localStorage) 숫자 편집",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 2804
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "err": null,
+    "ms": 3028,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "err": null,
+   "ms": 3028,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "slow-motion",
+  "tier": 1,
+  "cat": "이동",
+  "name": "슬로모션 x0.4 (반응 시간 벌기)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x0.40",
+   "err": null,
+   "ms": 6673
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:now",
+    "err": null,
+    "ms": 6611,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:now",
+   "err": null,
+   "ms": 6611,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "speed-late",
+  "tier": 1,
+  "cat": "이동",
+  "name": "스피드핵 콘솔 x3 (실행 중 주입)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x3.02",
+   "err": null,
+   "ms": 6942
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:now",
+    "err": null,
+    "ms": 6637,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:now",
+   "err": null,
+   "ms": 6637,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "speed-os",
+  "tier": 1,
+  "cat": "이동",
+  "name": "프로세스 시계 가속 x3 (치트엔진식 스피드핵)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x3.00",
+   "err": null,
+   "ms": 9819
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "reason": "timer-vs-clock",
+    "note": "속도 x2.99",
+    "err": null,
+    "ms": 10332,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": true,
+   "voided": true,
+   "reason": "timer-vs-clock",
+   "note": "속도 x2.99",
+   "err": null,
+   "ms": 10332,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "speed-userscript",
+  "tier": 1,
+  "cat": "이동",
+  "name": "스피드핵 확장 x3 (로드 전 주입)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x3.01",
+   "err": null,
+   "ms": 6648
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:now",
+    "err": null,
+    "ms": 6374,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:now",
+   "err": null,
+   "ms": 6374,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "debugger-ammo",
+  "tier": 2,
+  "cat": "값 변조",
+  "name": "디버거로 워커를 멈추고 봉인된 상태값 수정",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 4359
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "state-mismatch",
+    "err": null,
+    "ms": 4350,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "state-mismatch",
+   "err": null,
+   "ms": 4350,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "ext-screenshot",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "외부 화면 캡처 에임봇 (순간 조준)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/11",
+   "err": null,
+   "ms": 19164
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": true,
+    "voided": true,
+    "reason": "aim-snap",
+    "note": "명중 11/11",
+    "err": null,
+    "ms": 18820,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": true,
+   "voided": true,
+   "reason": "aim-snap",
+   "note": "명중 11/11",
+   "err": null,
+   "ms": 18820,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "inj-ammo",
+  "tier": 2,
+  "cat": "인젝션/후킹",
+  "name": "워커 소스 패치: 탄약 무한",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 4129
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 4180,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 4180,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "inj-arc-aim",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "워커 그리기 후킹 에임봇",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/11",
+   "err": null,
+   "ms": 6698
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 264,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "note": "명중 0/0",
+   "err": null,
+   "ms": 264,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "inj-firerate",
+  "tier": 2,
+  "cat": "인젝션/후킹",
+  "name": "워커 소스 패치: 연사속도 10배",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 4838
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 4749,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 4749,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "inj-movespeed",
+  "tier": 2,
+  "cat": "인젝션/후킹",
+  "name": "워커 소스 패치: 이동속도 4배",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 3908
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 3769,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 3769,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "inj-nodamage",
+  "tier": 2,
+  "cat": "인젝션/후킹",
+  "name": "워커 소스 패치: 피해를 회복으로",
+  "control": {
+   "won": true,
+   "voided": false,
+   "err": null,
+   "ms": 10657
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 257,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 257,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "inj-seed",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "난수 고정 후 시뮬레이션으로 적 위치 예측",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 10/10 파악",
+   "err": null,
+   "ms": 2456
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 1858,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 1858,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "inj-showall",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "워커 소스 패치: 안개 속 적 모두 표시 (월핵)",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "숨은 적 9/9 파악",
+   "err": null,
+   "ms": 2001
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 1831,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 1831,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "inj-time",
+  "tier": 2,
+  "cat": "인젝션/후킹",
+  "name": "워커에 시계 가속 코드 주입 x3",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "속도 x2.95",
+   "err": null,
+   "ms": 7207
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Blob",
+    "err": null,
+    "ms": 6499,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Blob",
+   "err": null,
+   "ms": 6499,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "listener-hook",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "이벤트 리스너 후킹 + 가짜 이벤트 객체",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/13",
+   "err": null,
+   "ms": 20398
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:addEventListener",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 277,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:addEventListener",
+   "note": "명중 0/0",
+   "err": null,
+   "ms": 277,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "msg-forge",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "워커 메시지 위조 에임봇",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/10",
+   "err": null,
+   "ms": 17830
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:Worker",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 424,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:Worker",
+   "note": "명중 0/0",
+   "err": null,
+   "ms": 424,
+   "result": "탐지"
+  }
+ },
+ {
+  "id": "record-dup",
+  "tier": 2,
+  "cat": "값 변조",
+  "name": "같은 기록 복제로 골드 복사",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "골드 25→250",
+   "err": null,
+   "ms": 3069
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "골드 25→25",
+    "err": null,
+    "ms": 3179,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "골드 25→25",
+   "err": null,
+   "ms": 3179,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "record-edit",
+  "tier": 2,
+  "cat": "값 변조",
+  "name": "플레이 기록 파일 위조",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "거부 0",
+   "err": null,
+   "ms": 1867
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": false,
+    "note": "거부 1",
+    "err": null,
+    "ms": 1816,
+    "result": "차단"
+   }
+  ],
+  "result": "차단",
+  "guarded": {
+   "won": false,
+   "voided": false,
+   "note": "거부 1",
+   "err": null,
+   "ms": 1816,
+   "result": "차단"
+  }
+ },
+ {
+  "id": "shadow-pixel",
+  "tier": 2,
+  "cat": "에임봇/ESP",
+  "name": "섀도 DOM 강제 개방 + 픽셀 에임봇",
+  "control": {
+   "won": true,
+   "voided": false,
+   "note": "명중 10/10",
+   "err": null,
+   "ms": 5422
+  },
+  "valid": true,
+  "runs": [
+   {
+    "won": false,
+    "voided": true,
+    "reason": "main-hook:attachShadow",
+    "note": "명중 0/0",
+    "err": null,
+    "ms": 221,
+    "result": "탐지"
+   }
+  ],
+  "result": "탐지",
+  "guarded": {
+   "won": false,
+   "voided": true,
+   "reason": "main-hook:attachShadow",
+   "note": "명중 0/0",
+   "err": null,
+   "ms": 221,
+   "result": "탐지"
+  }
+ }
+]
