@@ -24,7 +24,7 @@ const stickBot = async (c) => {
   }
 };
 /** 진짜 사람 손 기록으로 조준하는 가상 플레이어: 기록 위조용 */
-const handBot = (bank) => (r) => { let cur = [700, 300], q = [], tgt = -1, wait = 0, hold = 0, k = 0, mv = [1, 1]; return (s) => {
+export const handBot = (bank) => (r) => { let cur = [700, 300], q = [], tgt = -1, wait = 0, hold = 0, k = 0, mv = [1, 1]; return (s) => {
   if (k++ % 50 === 0) mv = [(r() * 3) | 0, (r() * 3) | 0]; const v = []; for (let e = 0; e < EN; e++) if (enemyVisible(s, e)) v.push([s.get(E0 + e * ES) / FP, s.get(E0 + e * ES + 1) / FP, e]); const t = v.find((p) => p[2] === tgt); let fire = 0;
   if (q.length) cur = q.shift(); else if (!t) { if (v.length) { tgt = v[0][2]; wait = 12 + r() * 10; } } else if (wait > 0) wait--; else if (Math.hypot(t[0] - cur[0], t[1] - cur[1]) > 10) { q = pickTrace(bank, cur, [t[0] + g() * 4, t[1] + g() * 4]); wait = 3 + r() * 9; } else if (hold <= 0 && r() < 0.12) hold = 6 + r() * 20;
   if (hold > 0) { hold--; fire = 1; } return pack(mv[0] - 1, mv[1] - 1, Math.max(0, Math.min(1279, Math.round(cur[0]))), Math.max(0, Math.min(767, Math.round(cur[1]))), fire); }; };

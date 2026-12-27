@@ -1,4 +1,4 @@
-/* global __GUARD__, __KEY__, __AUTH_SRC__, __AUTH_HASH__ */
+/* global __ONLINE__, __GUARD__, __KEY__, __AUTH_SRC__, __AUTH_HASH__ */
 // 메인 스레드: 신뢰하지 않는 구역. 입력을 서명해 보내고 HUD 를 표시할 뿐, 현재 게임 상태를 갖고 있지 않다.
 import { mac, macEq } from '../guard/mac.js';
 import { firstHook, mainNatives } from '../guard/natives.js';
@@ -8,14 +8,14 @@ import { verify } from '../guard/record.js';
 import { pack } from '../sim/core.js';
 import { W, H } from '../sim/map.js';
 (() => {
-  const G = __GUARD__, KEY = __KEY__, SLOT = __TEST__ ? 'humanTest' : 'runs', $ = (id) => document.getElementById(id);
+  const O = __ONLINE__, G = __GUARD__, KEY = __KEY__, SLOT = __TEST__ ? 'humanTest' : 'runs', $ = (id) => document.getElementById(id);
   const now = performance.now.bind(performance), on = EventTarget.prototype.addEventListener, later = setTimeout.bind(window);
   const typeOf = Object.getOwnPropertyDescriptor(Event.prototype, 'type').get;
   const real = (e) => { try { typeOf.call(e); return e.isTrusted === true; } catch { return false; } };
   const hud = $('hud'), label = (id, v) => { $(id).textContent = v; };
   const set = (o) => { for (const k in o) if (k !== 't') hud.dataset[k] = o[k]; render(); };
-  const render = () => { const d = hud.dataset; label('hp', d.hp ?? '-'); label('ammo', d.ammo ?? '-'); label('gold', d.gold ?? '-'); label('score', d.score ?? '-'); label('best', d.best ?? 0); label('bank', d.bank ?? 0); label('state', { ready: '화면을 누르면 시작', run: d.mode === 'practice' ? '연습 모드 (이 판은 기록 안 됨)' : '진행 중', over: (d.note ? d.note + '. ' : '종료. ') + '누르면 다시 시작', void: '무효: ' + d.reason }[d.state] ?? '준비 중'); };
-  const dead = () => hud.dataset.state === 'void';
+  const render = () => { const d = hud.dataset; label('hp', d.hp ?? '-'); label('ammo', d.ammo ?? '-'); label('gold', d.gold ?? '-'); label('score', d.score ?? '-'); label('best', d.best ?? 0); label('bank', d.bank ?? 0); label('state', { ready: '화면을 누르면 시작', run: d.mode === 'practice' ? '연습 모드 (이 판은 기록 안 됨)' : '진행 중', over: (d.note ? d.note + '. ' : '종료. ') + '누르면 다시 시작', void: '무효: ' + d.reason, lost: '연결 끊김: ' + d.reason }[d.state] ?? '준비 중'); };
+  const dead = () => hud.dataset.state === 'void' || hud.dataset.state === 'lost';
   let stop = () => {}; const voided = (reason) => { if (dead()) return; set({ state: 'void', reason }); stop(); };
   if (G) { const h = firstHook(mainNatives()); if (h) return voided('main-hook:' + h); }
 
@@ -27,9 +27,9 @@ import { W, H } from '../sim/map.js';
   const off = canvas.transferControlToOffscreen();
   const worker = new Worker(URL.createObjectURL(new Blob([__AUTH_SRC__], { type: 'text/javascript' }))), post = Worker.prototype.postMessage.bind(worker);
   const nonce = [...crypto.getRandomValues(new Int32Array(2))];
-  const load = () => { try { return JSON.parse(localStorage.getItem(SLOT)) || []; } catch { return []; } };
+  const load = () => { if (O) return []; try { return JSON.parse(localStorage.getItem(SLOT)) || []; } catch { return []; } };
   const store = (r) => { try { localStorage.setItem(SLOT, JSON.stringify([...load(), r].slice(__TEST__ ? -100 : -20))); } catch { /* 저장이 막힌 환경 */ } };
-  const audit = new Auditor(), clock = new AudioClock(); let line = new DriftMeter();
+  const audit = O ? { sent() {}, begin() {}, hud() {}, bad: null } : new Auditor(), clock = new AudioClock(); let line = new DriftMeter();
   let key = null, recKey = null, seq = 0, keys = {}, fire = 0, cx = 0, cy = 0, quiet = 0, touch = 0, direct = 0, stickMove = null, stickAim = null, audio = null, device = false, tapped = 0;
   const audited = () => { if (G && audit.bad) voided(audit.bad); return dead(); };
   stop = () => { try { say(1, 3); } catch {} canvas.style.filter = 'grayscale(1) brightness(.5)'; };
@@ -42,28 +42,31 @@ import { W, H } from '../sim/map.js';
       if (G) { recKey = mac(KEY, __AUTH_HASH__); key = mac(recKey, [...nonce, ...d.nonce]); if (!macEq(d.m, mac(key, [1, 2, 3]))) { worker.terminate(); return voided('worker-tamper'); } }
       set({ state: 'ready', best: d.best, bank: d.gold, rejected: d.bad.length });
     } else if (d.t === 'hud') { quiet = 0; if (G) audit.hud(d); if (!audited()) { set({ ...d, state: 'run' }); if (touch) aimStick(); } }
-    else if (d.t === 'reveal') { audit.reveal(d); audited(); }
+    else if (!O && d.t === 'reveal') { audit.reveal(d); audited(); }
     else if (d.t === 'void') voided(d.reason);
-    else if (d.t === 'over') {
+    else if (O && d.t === 'lost') { set({ state: 'lost', reason: d.reason }); canvas.style.filter = 'grayscale(1) brightness(.5)'; }
+    else if (O && d.t === 'over') { set({ state: 'over', note: d.note || (d.ok ? '서버가 기록했습니다' : ''), ...(d.best === undefined ? {} : { best: d.best, bank: d.gold }) }); board(); } // 점수와 판정은 서버가 정한다
+    else if (!O && d.t === 'over') {
       // 저장 전에 메인이 직접 전체를 다시 플레이해 보고, 화면에 표시된 최종 수치와 비교한다
       if (__TEST__) { const v = verify(recKey, d.record, true), j = v.judge; if (!j) return voided(v.bad); store(d.record); set({ state: 'over', note: `${j.verdict ? '봇으로 오인: ' + j.verdict : j.soft ? '확인 불가: ' + j.soft : '사람으로 판정'} (움직임 ${j.shapePeak}/16, 반사신경 ${j.reflex}/6, 저장된 판 ${load().length})` }); return say(6, 0); }
       if (G) { const v = verify(recKey, d.record); if (v.soft || (!v.bad && !ranked())) return set({ state: 'over', note: (v.soft || (tapped > 15 ? '펜이나 손가락으로 화면을 직접 찍어' : '소리 장치를 확인할 수 없어')) + ' 기록하지 않았습니다' }); if (v.bad || ['tick', 'hp', 'score', 'gold', 'ammo'].some((k) => v[k] !== d.sum[k]) || +hud.dataset.score > v.score) return voided('audit-record'); }
       set({ state: 'over', note: '' }); store(d.record); say(6, 0);
-    } else if (d.t === 'saves') set({ best: d.best, bank: d.gold, rejected: d.bad.length });
+    } else if (!O && d.t === 'saves') set({ best: d.best, bank: d.gold, rejected: d.bad.length });
   };
   worker.onerror = () => voided('worker-error');
-  post({ t: 'boot', canvas: off, nonce, saves: load() }, [off]);
+  const board = () => O && fetch('/api/board').then((r) => r.json()).then((l) => { const top = (q) => q.slice(0, 3).map((e, i) => `${i + 1}위 ${e.best}`).join(', ') || '아직 없음'; $('board').textContent = `서버 순위: 마우스 ${top(l.mouse)} / 화면 스틱 ${top(l.touch)}`; }).catch(() => {});
+  post(O ? { t: 'boot', canvas: off, nonce, launch: document.querySelector('meta[name=launch]').content, ws: location.origin.replace(/^http/, 'ws') + '/play' } : { t: 'boot', canvas: off, nonce, saves: load() }, [off]); board();
 
   // ── 입력 ──
   const listenAudio = () => { // 무음 오디오를 틀어 사운드카드 시계를 읽는다. 장치가 없거나 막혀 있으면 조용히 건너뛴다
-    if (!G || audio || !self.AudioContext) return;
+    if (!G || O || audio || !self.AudioContext) return;
     try { audio = new AudioContext(); const g = audio.createGain(), o = audio.createOscillator(); g.gain.value = 0; o.connect(g).connect(audio.destination); o.start(); wake(); } catch { audio = null; }
     // 소리 장치가 없으면 브라우저가 프로세스 시계로 흉내 내므로 시간 조작을 확인할 수 없다 → 연습 모드
     const md = navigator.mediaDevices; if (!Intl.v8BreakIterator) device = true; else md?.enumerateDevices().then((l) => { device = l.some((d) => d.kind === 'audiooutput'); }, () => {}); // 사파리·파이어폭스는 출력 장치를 알려 주지 않는다
   };
   const wake = () => { if (audio?.state === 'suspended') audio.resume().catch(() => {}); };
   // 펜과 손가락은 커서가 원래 순간이동하므로 봇과 구별할 근거가 없다 → 약 1.5초 넘게 그렇게 쏘면 연습 모드. 화면 스틱은 괜찮다
-  const ranked = () => !G || (device && audio?.state === 'running' && tapped <= 15);
+  const ranked = () => !G || O || (device && audio?.state === 'running' && tapped <= 15);
   const start = () => { const s = hud.dataset.state; if (s === 'ready' || s === 'over') { listenAudio(); hud.dataset.state = 'run'; quiet = 0; tapped = 0; if (G) audit.begin(seq); say(5, 0); } };
   const listen = (t, type, f, o) => on.call(t, type, (e) => { if (!G || real(e)) f(e); }, o);
   const aim = (e) => { const r = canvas.getBoundingClientRect(); touch = direct; cx = Math.max(0, Math.min(W - 1, Math.round(((e.clientX - r.left) / r.width) * W))); cy = Math.max(0, Math.min(H - 1, Math.round(((e.clientY - r.top) / r.height) * H))); };
@@ -103,7 +106,7 @@ import { W, H } from '../sim/map.js';
     if (audio && audio.state === 'running' && hud.dataset.state === 'run' && clock.add(now(), audio.currentTime * 1000)) voided('audio-clock'); later(beat, 100); }; beat();
   if (G) { const chk = () => {
     const h = firstHook(mainNatives()); if (h) { say(1, 1); return voided('main-hook:' + h); }
-    if (hud.dataset.state === 'run' && !document.hidden && ++quiet > 5) return voided('audit-silent');
+    if (hud.dataset.state === 'run' && !document.hidden && !O && ++quiet > 5) return voided('audit-silent');
     later(chk, 1000);
   }; later(chk, 1000); }
 })();

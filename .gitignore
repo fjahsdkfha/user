@@ -2,3 +2,8 @@ node_modules/
 dist/
 *.so
 attacks/bin/
+secrets/
+data/
+*.key
+*.pem
+*.map

@@ -6,7 +6,11 @@
     "start": "node tools/start.mjs",
     "build": "node tools/build.mjs",
     "release": "node tools/build.mjs --release",
-    "test": "node --test tests/unit.test.mjs",
+    "test": "node --test tests/unit.test.mjs tests/online.test.mjs",
+    "attack:online": "node attacks/online.mjs",
+    "build:online": "node tools/build.mjs --online",
+    "online": "node server/index.js",
+    "rejudge": "node server/rejudge.mjs",
     "serve": "node tools/serve.mjs",
     "check": "node tools/check-records.mjs",
     "attack": "tools/attack-all.sh"
@@ -15,5 +19,8 @@
     "esbuild": "^0.28.2",
     "javascript-obfuscator": "^5.12.2",
     "pngjs": "^7.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
   }
 }

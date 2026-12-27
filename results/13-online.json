@@ -1,0 +1,145 @@
+[
+ {
+  "id": "read-files",
+  "won": false,
+  "note": "11개 주소 중 열린 것 0"
+ },
+ {
+  "id": "god-mode",
+  "won": false,
+  "note": "3판 중 0판 기록됨, 최고 0"
+ },
+ {
+  "id": "forge-offline",
+  "won": false,
+  "note": "직접 만든 난수로 500점, 결과 false"
+ },
+ {
+  "id": "early-input",
+  "won": false,
+  "note": "서버가 이 판을 확인하지 못해 기록하지 않았습니다"
+ },
+ {
+  "id": "forge-token",
+  "won": false,
+  "note": "false"
+ },
+ {
+  "id": "steal-token",
+  "won": false,
+  "note": "남의 입장권: false"
+ },
+ {
+  "id": "cross-origin",
+  "won": false,
+  "note": "다른 사이트 false, 가짜 쿠키 false"
+ },
+ {
+  "id": "replay-token",
+  "won": false,
+  "note": "같은 입장권 재사용: false 4003"
+ },
+ {
+  "id": "two-games",
+  "won": false,
+  "note": "다른 창에서 이미 플레이하고 있습니다"
+ },
+ {
+  "id": "proto-pollution",
+  "won": false,
+  "note": "접속 코드 4000"
+ },
+ {
+  "id": "best-of-many",
+  "won": false,
+  "info": true,
+  "note": "5초에 시작할 수 있는 판 35개 (배포 설정은 시간당 60개)"
+ },
+ {
+  "id": "edit-db",
+  "won": false,
+  "note": "못 잡은 것: 없음"
+ },
+ {
+  "id": "fake-score",
+  "won": false,
+  "note": "점수 0"
+ },
+ {
+  "id": "flood",
+  "won": false,
+  "note": "도배 4008, 큰 메시지 1009, 다른 사람은 정상 true"
+ },
+ {
+  "id": "ok-idle",
+  "won": true,
+  "note": "상태 true, 틱 240"
+ },
+ {
+  "id": "slow-x0.5",
+  "won": false,
+  "note": "4.0초 만에 끝, 연결이 느려 판을 끝냈습니다. 기록하지 않았습니다"
+ },
+ {
+  "id": "speed-x3",
+  "won": false,
+  "note": "낼 수 있는 가장 빠른 속도 x1.00"
+ },
+ {
+  "id": "patched-code",
+  "won": false,
+  "note": "서버가 이 판을 확인하지 못해 기록하지 않았습니다"
+ },
+ {
+  "id": "mute-check",
+  "won": false,
+  "note": "서버가 이 판을 확인하지 못해 기록하지 않았습니다"
+ },
+ {
+  "id": "lag-flag",
+  "won": false,
+  "note": "4판 중 0판 기록됨, 최고 0"
+ },
+ {
+  "id": "bot-snap",
+  "won": false,
+  "note": "6판 중 0판 기록됨, 최고 0"
+ },
+ {
+  "id": "bot-smooth",
+  "won": false,
+  "note": "6판 중 0판 기록됨, 최고 0"
+ },
+ {
+  "id": "bot-direct-touch",
+  "won": false,
+  "note": "6판 중 0판 기록됨, 최고 0"
+ },
+ {
+  "id": "bot-jerk",
+  "won": false,
+  "note": "6판 중 0판 기록됨, 최고 0"
+ },
+ {
+  "id": "bot-sigma",
+  "won": false,
+  "note": "6판 중 0판 기록됨, 최고 0"
+ },
+ {
+  "id": "bot-stick",
+  "won": false,
+  "info": true,
+  "note": "6판 중 6판이 스틱 순위에 기록됨, 마우스 순위로 샌 판 0"
+ },
+ {
+  "id": "ok-hand",
+  "won": true,
+  "note": "6판 중 4판 기록됨, 최고 200"
+ },
+ {
+  "id": "hand-farm",
+  "won": false,
+  "info": true,
+  "note": "6명이 이어서 한 판별 통과 수: 5, 6, 6, 6, 5"
+ }
+]

@@ -1,7 +1,7 @@
 // 세 가지 빌드: baseline(무방비) / bare(워커 구조만, 탐지 끔) / guarded(전체 방어)
 import { build } from 'esbuild';
 import { randomBytes } from 'node:crypto';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { hashText } from '../src/guard/mac.js';
@@ -20,13 +20,13 @@ const scramble = async (code, seed, hot) => {
 };
 // 워커 전체를 함수 하나로 감싼다. 그 함수의 toString 이 곧 자기 소스라서 스스로 해시할 수 있다.
 const wrap = (code) => `function __w(){${code}}\n__w();`, fnText = (src) => src.slice(0, src.lastIndexOf('\n'));
-const html = (js) => readFileSync(path.join(root, 'src/app/index.html'), 'utf8').replace('/*APP*/', () => js.replaceAll('</script', '<\\/script'));
+const html = (js, page = (t) => t) => page(readFileSync(path.join(root, 'src/app/index.html'), 'utf8')).replace('/*APP*/', () => js.replaceAll('</script', '<\\/script'));
 export async function buildAll(out = path.join(root, 'dist'), { hard = false } = {}) {
   mkdirSync(out, { recursive: true });
   writeFileSync(path.join(out, 'baseline.html'), html(await bundle('baseline.js')));
   for (const [name, on, test] of [['bare', false], ['guarded', true], ['human-test', true, true]]) {
     const b = randomBytes(8), key = [b.readInt32LE(0), b.readInt32LE(4)]; // 빌드마다 다른 키
-    const base = { __GUARD__: String(on), __TEST__: String(!!test), __KEY__: JSON.stringify(key) };
+    const base = { __ONLINE__: 'false', __GUARD__: String(on), __TEST__: String(!!test), __KEY__: JSON.stringify(key) };
     const hide = (c, hot) => (on && hard ? scramble(c, randomBytes(4).readUInt32LE(), hot) : c);
     const wit = wrap(await hide(await bundle('witness.js', base, on && hard), true));
     const auth = wrap(await hide(await bundle('authority.js', { ...base, __WITNESS_SRC__: JSON.stringify(wit) }, on && hard), true)), authHash = hashText(key, fnText(auth));
@@ -35,7 +35,21 @@ export async function buildAll(out = path.join(root, 'dist'), { hard = false } =
     writeFileSync(path.join(out, name + '.meta.json'), JSON.stringify({ key, authHash }));
   }
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+/** 온라인 빌드 n 벌. 키·이름·제어 흐름이 서로 다르고, 서버가 시간마다 바꿔 내보낸다 */
+export async function buildOnline(n = 4, { hard = true, out = path.join(root, 'dist/online') } = {}) {
+  rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true }); const list = [];
+  for (let i = 0; i < n; i++) {
+    const b = randomBytes(16), key = [b.readInt32LE(0), b.readInt32LE(4)], id = b.subarray(8).toString('hex'), base = { __ONLINE__: 'true', __GUARD__: 'true', __TEST__: 'false', __KEY__: JSON.stringify(key) }, hide = (c, hot) => (hard ? scramble(c, randomBytes(4).readUInt32LE(), hot) : c);
+    const src = wrap(await hide(await bundle('online.js', base, hard), true)), auth = fnText(src), authHash = hashText(key, auth);
+    const main = await hide(await bundle('main.js', { ...base, __AUTH_SRC__: JSON.stringify(src), __AUTH_HASH__: JSON.stringify(authHash) }, hard));
+    const o = { id, key, authHash, auth, html: html(main, (t) => t.replace('<meta name="claude:search"', '<meta name="launch" content="@LAUNCH@"><meta name="claude:search"').replace('끝내고 저장', '끝내기').replace('조명입니다.</span>', '조명입니다.</span><span id="board"></span>')) };
+    writeFileSync(path.join(out, `b-${id}.json`), JSON.stringify(o)); list.push(o);
+  }
+  return list;
+}
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes('--online')) {
+  const { signRelease } = await import('../server/release.js'); await buildOnline(+(process.argv.find((a) => /^\d+$/.test(a)) || 4)); signRelease(root, process.env.SIGN_KEY || path.join(root, 'secrets/sign.key')); console.log('온라인 빌드 완료: dist/online (서명됨)');
+} else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await buildAll(undefined, { hard: process.argv.includes('--release') || process.argv.includes('--hard') });
   // 더블클릭으로 바로 실행하는 단일 파일을 저장소 맨 위에 둔다
   if (process.argv.includes('--release')) for (const [a, b] of [['guarded', 'play.html'], ['baseline', 'play-unprotected.html'], ['human-test', 'play-human-test.html']]) copyFileSync(path.join(root, 'dist', a + '.html'), path.join(root, b));

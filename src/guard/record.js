@@ -13,8 +13,8 @@ export function seal(key, log, hash) {
   const r = { v: 2, seed: log.seed, ticks: log.ticks, hash, rle: log.rle, ent: log.ent, slow: log.slow }; r.sig = mac(key, words(r)); return r;
 }
 /** lazy=false 는 대조군(bare) 기록용 */
-export function replay(r, { untilTick = Infinity, onTick, lazy = true } = {}) {
-  const s = new PlainStore(), sim = new Sim(s, (j) => r.ent[j], lazy), b = new Behavior(ghostSeed(r.seed)), slow = new Set(r.slow);
+export function replay(r, { untilTick = Infinity, onTick, lazy = true, judge } = {}) {
+  const s = new PlainStore(), sim = new Sim(s, (j) => r.ent[j], lazy), b = new Behavior(ghostSeed(r.seed), judge), slow = new Set(r.slow);
   for (let i = 0; i < r.rle.length; i += 2) for (let n = r.rle[i + 1]; n > 0; n--) {
     if (s.a[0] >= untilTick) return { s, b };
     const t = s.a[0]; if (t % CHUNK === 0) b.reflex.wall(slow.has(t / CHUNK - 1) ? MAX_MS + 1 : 0);
@@ -23,7 +23,7 @@ export function replay(r, { untilTick = Infinity, onTick, lazy = true } = {}) {
   return { s, b };
 }
 /** 행동 판정과 그 근거 수치. 사람이 직접 플레이한 기록으로 오탐을 재는 데 쓴다 */
-export const judge = (b) => ({ verdict: b.verdict(), soft: b.soft(), moves: b.moves.n, shape: +b.moves.sum.toFixed(1), shapePeak: +b.moves.peak.toFixed(1), reflex: +Math.log10(Math.max(1, b.reflex.peak)).toFixed(2), ...b.c });
+export const evidence = (b) => ({ verdict: b.verdict(), soft: b.soft(), moves: b.moves.n, shape: +b.moves.sum.toFixed(1), shapePeak: +b.moves.peak.toFixed(1), reflex: +Math.log10(Math.max(1, b.reflex.peak)).toFixed(2), ...b.c });
 /** 정상 기록이면 요약을, 아니면 { bad } 를 돌려준다. */
 export function verify(key, r, test = false) {
   try {
@@ -35,7 +35,7 @@ export function verify(key, r, test = false) {
     if (r.slow.length > 5 + 0.3 * r.ent.length) return { bad: 'too-laggy', soft: '렉이 심해' }; // 렉 표시를 남발해 반사신경 검사를 피하는 기록
     const { s, b } = replay(r);
     if (stateHash(s) !== r.hash) return { bad: 'replay' };
-    if (test) return { ...summary(s), judge: judge(b) }; // 사람 시험판: 벌하지 않고 판정만 알려 준다
+    if (test) return { ...summary(s), judge: evidence(b) }; // 사람 시험판: 벌하지 않고 판정만 알려 준다
     const v = b.verdict(); if (v) return { bad: v };
     const u = b.soft(); if (u) return { bad: 'unverified', soft: u };
     return summary(s);

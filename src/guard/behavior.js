@@ -29,10 +29,10 @@ export function dummies(seed, tick) {
 const perp = (aim, dx, dy) => { const c = cosA(aim) / 16384, s = sinA(aim) / 16384; return dx * c + dy * s > 0 ? Math.abs(dx * s - dy * c) : Infinity; };
 
 export class Behavior {
-  constructor(seed) {
+  constructor(seed, judge) {
     this._seed = seed; this._aims = new Int32Array(16); this._n = 0; this._prevFire = 0; this._inside = -99; this._lastOut = 0; this._lastMiss = -999; this._pos = []; this._hop = -99;
     this._seen = new Int32Array(EN).fill(-1); this._lost = new Int32Array(EN).fill(-999); this._pend = new Int32Array(EN); this._far = new Int32Array(EN).fill(-1);
-    this.motion = new Motion(); this.reflex = new Reflex(); this.moves = new MoveJudge(); this.sparse = new Sparse(); this._errs = []; this._lock = 0; this._lockBear = 0; this._lastBear = -1;
+    this.motion = new Motion(); this.reflex = new Reflex(); this.moves = new MoveJudge(judge); this.sparse = new Sparse(); this._errs = []; this._lock = 0; this._lockBear = 0; this._lastBear = -1;
     this.c = { shots: 0, onTarget: 0, snap: 0, react: 0, fastReact: 0, trig: 0, trigAll: 0, lock: 0, blind: 0, hop: 0, hopAny: 0, reach: 0, fastReach: 0 };
   }
   /** step() 직전 상태와 이번 입력을 관찰한다. */
